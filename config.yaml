@@ -1,0 +1,47 @@
+# ============================================================
+#  CONFIGURAÇÃO DO BOT DE OFERTAS — edite à vontade
+# ============================================================
+
+# Nome que aparece no rodapé dos posts
+nome_canal: "Achadinhos do Dia"
+
+# Quantas ofertas publicar em cada rodada (o GitHub roda 3x por dia)
+ofertas_por_rodada: 2
+
+# Não repetir o mesmo produto antes de X dias
+dias_sem_repetir: 15
+
+# ---------------- SHOPEE (automático) ----------------
+shopee:
+  ativo: true
+  # Palavras que o bot pesquisa. Ele sorteia algumas a cada rodada.
+  palavras_chave:
+    - fone bluetooth
+    - air fryer
+    - organizador cozinha
+    - garrafa térmica
+    - luminária led
+    - mochila notebook
+    - kit skincare
+    - brinquedo educativo
+  palavras_por_rodada: 3
+  # Filtros de qualidade
+  desconto_minimo: 20        # % de desconto
+  nota_minima: 4.6           # estrelas
+  vendas_minimas: 100        # unidades já vendidas
+  comissao_minima: 0.03      # 3%
+
+# ------------- MERCADO LIVRE (semiautomático) -------------
+# Você cola os links de afiliado no arquivo dados/fila_mercadolivre.csv
+# e o bot publica 1 por rodada, na ordem.
+mercadolivre:
+  ativo: true
+  por_rodada: 1
+
+# ---------------- ONDE PUBLICAR ----------------
+telegram:
+  ativo: true
+
+instagram:
+  # Deixe false até configurar a conta profissional (ver README)
+  ativo: false

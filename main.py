@@ -14,11 +14,14 @@ from pathlib import Path
 
 import yaml
 
-from bot import mercadolivre, publicar, shopee, textos
+import mercadolivre
+import publicar
+import shopee
+import textos
 
 RAIZ = Path(__file__).resolve().parent
-HISTORICO = RAIZ / "dados" / "historico.json"
-REGISTRO = RAIZ / "dados" / "publicacoes.csv"
+HISTORICO = RAIZ / "historico.json"
+REGISTRO = RAIZ / "publicacoes.csv"
 TESTE = "--teste" in sys.argv
 
 

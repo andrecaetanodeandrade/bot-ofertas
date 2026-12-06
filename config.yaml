@@ -32,7 +32,7 @@ shopee:
   comissao_minima: 0.03      # 3%
 
 # ------------- MERCADO LIVRE (semiautomático) -------------
-# Você cola os links de afiliado no arquivo dados/fila_mercadolivre.csv
+# Você cola os links de afiliado no arquivo fila_mercadolivre.csv
 # e o bot publica 1 por rodada, na ordem.
 mercadolivre:
   ativo: true

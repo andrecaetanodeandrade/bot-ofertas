@@ -3,8 +3,8 @@
 Roda sozinho 3x por dia (9h, 13h e 19h) no GitHub, de graça.
 
 - **Shopee:** automático. Busca, filtra (desconto, nota, vendas, comissão) e já vem com seu link de afiliado.
-- **Mercado Livre:** semiautomático. Você cola os links em `dados/fila_mercadolivre.csv` e o bot publica 1 por rodada.
-- Não repete produto por 15 dias e registra tudo em `dados/publicacoes.csv`.
+- **Mercado Livre:** semiautomático. Você cola os links em `fila_mercadolivre.csv` e o bot publica 1 por rodada.
+- Não repete produto por 15 dias e registra tudo em `publicacoes.csv`.
 
 ---
 
@@ -19,7 +19,7 @@ Roda sozinho 3x por dia (9h, 13h e 19h) no GitHub, de graça.
 
 ## Passo 3 — GitHub
 1. Crie uma conta em github.com e um **repositório privado** (ex.: `bot-ofertas`).
-2. Envie todos estes arquivos (botão **Add file → Upload files**, mantendo as pastas, inclusive `.github`).
+2. Envie todos estes arquivos (botão **Add file → Upload files**) e crie `.github/workflows/postar.yml` pelo **Create new file**.
 3. Vá em **Settings → Secrets and variables → Actions → New repository secret** e crie:
 
 | Nome | Valor |
@@ -40,7 +40,7 @@ Link em legenda do Instagram **não é clicável**, então o Instagram aqui func
 3. Crie os Secrets `IG_USER_ID` e `IG_TOKEN` e mude `instagram: ativo: true` no `config.yaml`.
 
 ## Mercado Livre — como alimentar a fila
-Edite `dados/fila_mercadolivre.csv` direto no GitHub (ícone de lápis):
+Edite `fila_mercadolivre.csv` direto no GitHub (ícone de lápis):
 ```
 link,titulo,preco,preco_antigo,imagem
 https://mercadolivre.com/sec/XXXX,Panela Elétrica 6L,"299,90","449,90",

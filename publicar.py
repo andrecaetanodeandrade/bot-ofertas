@@ -9,10 +9,13 @@ def telegram(texto: str, imagem: str | None) -> None:
     token = os.environ["TELEGRAM_TOKEN"]
     canal = os.environ["TELEGRAM_CANAL"]  # ex.: @achadinhosdodia
     base = f"https://api.telegram.org/bot{token}"
+    r = None
     if imagem and len(texto) <= 1024:
         r = requests.post(f"{base}/sendPhoto", data={
             "chat_id": canal, "photo": imagem, "caption": texto, "parse_mode": "HTML"}, timeout=30)
-    else:
+        if not r.ok:
+            print(f"[aviso] Foto recusada pelo Telegram, postando só o texto: {r.text}")
+    if r is None or not r.ok:
         r = requests.post(f"{base}/sendMessage", data={
             "chat_id": canal, "text": texto, "parse_mode": "HTML"}, timeout=30)
     if not r.ok:

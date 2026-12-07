@@ -10,6 +10,9 @@ import random
 import sys
 import traceback
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+BRASILIA = ZoneInfo("America/Sao_Paulo")
 from pathlib import Path
 
 import yaml
@@ -41,7 +44,7 @@ def registrar(o: dict) -> None:
         w = csv.writer(f)
         if novo:
             w.writerow(["data", "loja", "titulo", "preco", "desconto", "link"])
-        w.writerow([datetime.now().strftime("%Y-%m-%d %H:%M"), o["loja"], o["titulo"],
+        w.writerow([datetime.now(BRASILIA).strftime("%Y-%m-%d %H:%M"), o["loja"], o["titulo"],
                     o.get("preco"), o.get("desconto"), o["link"]])
 
 

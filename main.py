@@ -48,36 +48,68 @@ def registrar(o: dict) -> None:
                     o.get("preco"), o.get("desconto"), o["link"]])
 
 
+def posts_hoje() -> int:
+    if not REGISTRO.exists():
+        return 0
+    hoje = datetime.now(BRASILIA).strftime("%Y-%m-%d")
+    with REGISTRO.open(encoding="utf-8") as f:
+        return sum(1 for l in csv.DictReader(f) if (l.get("data") or "").startswith(hoje))
+
+
 def main() -> None:
     cfg = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
     hist = carregar_historico()
     escolhidas: list[dict] = []
 
+    # Quantas ofertas nesta hora (sorteado) respeitando o teto do dia
+    lo, hi = cfg.get("ofertas_por_rodada_min", 1), cfg.get("ofertas_por_rodada_max", 2)
+    opcoes = list(range(lo, hi + 1))
+    pesos = [1 if n == 0 else 2 for n in opcoes]  # pular a hora é menos provável
+    qtd = random.choices(opcoes, weights=pesos)[0]
+    restante = cfg.get("limite_diario", 99) - posts_hoje()
+    qtd = max(0, min(qtd, restante))
+    print(f"Meta desta rodada: {qtd} oferta(s) | já postadas hoje: {posts_hoje()}")
+    if qtd == 0 and not TESTE:
+        print("Rodada pulada (sorteio ou limite diário).")
+        return
+    qtd = qtd or 1
+
     # Shopee
     if cfg["shopee"]["ativo"]:
-        palavras = random.sample(cfg["shopee"]["palavras_chave"],
-                                 min(cfg["shopee"]["palavras_por_rodada"], len(cfg["shopee"]["palavras_chave"])))
-        candidatas = []
-        for p in palavras:
-            try:
-                candidatas += shopee.buscar(p)
-            except Exception as e:
-                print(f"[aviso] Shopee falhou em '{p}': {e}")
-        boas = [o for o in shopee.filtrar(candidatas, cfg["shopee"]) if o["id"] not in hist]
+        sc = cfg["shopee"]
+        palavras = random.sample(sc["palavras_chave"], min(sc["palavras_por_rodada"], len(sc["palavras_chave"])))
+        tendencia = None
+        if sc.get("tendencias") and random.random() < sc.get("chance_tendencia", 0):
+            tendencia = random.choice(sc["tendencias"])
+
+        def buscar_boas(termos):
+            cand = []
+            for p in termos:
+                try:
+                    cand += shopee.buscar(p)
+                except Exception as e:
+                    print(f"[aviso] Shopee falhou em '{p}': {e}")
+            return [o for o in shopee.filtrar(cand, sc) if o["id"] not in hist]
+
+        # Tendência primeiro (se a busca dela trouxer promoção boa, ganha a vaga)
+        boas = (buscar_boas([tendencia]) if tendencia else []) + buscar_boas(palavras)
         vistos = set()
         for o in boas:
             if o["id"] not in vistos:
                 vistos.add(o["id"])
                 escolhidas.append(o)
-            if len(escolhidas) >= cfg["ofertas_por_rodada"]:
+            if len(escolhidas) >= qtd:
                 break
 
     # Mercado Livre (fila manual)
     ml_publicadas = []
     if cfg["mercadolivre"]["ativo"]:
         fila = [o for o in mercadolivre.ler_fila() if o["id"] not in hist]
-        ml_publicadas = fila[: cfg["mercadolivre"]["por_rodada"]]
-        escolhidas += ml_publicadas
+        n_ml = min(cfg["mercadolivre"]["por_rodada"], qtd)
+        ml_publicadas = fila[:n_ml]
+        if ml_publicadas:
+            # ML entra no lugar de uma oferta da Shopee, sem passar da meta da hora
+            escolhidas = escolhidas[: max(0, qtd - len(ml_publicadas))] + ml_publicadas
 
     if not escolhidas:
         print("Nenhuma oferta passou nos filtros nesta rodada.")

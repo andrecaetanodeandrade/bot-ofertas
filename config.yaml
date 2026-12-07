@@ -5,8 +5,13 @@
 # Nome que aparece no rodapé dos posts
 nome_canal: "Compra Inteligente Promo"
 
-# Quantas ofertas publicar em cada rodada (o GitHub roda 3x por dia)
-ofertas_por_rodada: 2
+# O bot roda de hora em hora, das 8h às 22h (horário de Brasília).
+# Em cada horário ele sorteia quantas ofertas posta (pode ser 0 = pula a hora),
+# pra o canal ter um ritmo natural e não parecer robô.
+ofertas_por_rodada_min: 0
+ofertas_por_rodada_max: 2
+# Teto de posts por dia (somando Shopee + Mercado Livre)
+limite_diario: 16
 
 # Não repetir o mesmo produto antes de X dias
 dias_sem_repetir: 15
@@ -14,26 +19,56 @@ dias_sem_repetir: 15
 # ---------------- SHOPEE (automático) ----------------
 shopee:
   ativo: true
-  # Palavras que o bot pesquisa. Ele sorteia algumas a cada rodada.
+  # Achadinhos variados: o bot sorteia algumas palavras a cada rodada
+  # e fica só com as melhores promoções que passarem nos filtros.
   palavras_chave:
-    - fone bluetooth
+    - achadinhos casa
+    - organizador
+    - utensílios cozinha
     - air fryer
-    - organizador cozinha
     - garrafa térmica
+    - fone bluetooth
+    - caixa de som bluetooth
+    - smartwatch
+    - carregador turbo
     - luminária led
-    - mochila notebook
+    - fita led
+    - mochila
+    - bolsa feminina
+    - tênis
     - kit skincare
+    - maquiagem
+    - perfume
+    - secador de cabelo
     - brinquedo educativo
+    - papelaria fofa
+    - acessórios celular
+    - ferramentas
+    - pet
+    - roupa de cama
+    - decoração quarto
+    - academia em casa
   palavras_por_rodada: 3
-  # Filtros de qualidade
-  desconto_minimo: 20        # % de desconto
-  nota_minima: 4.6           # estrelas
-  vendas_minimas: 100        # unidades já vendidas
-  comissao_minima: 0.03      # 3%
+
+  # TENDÊNCIAS: produtos em alta que merecem prioridade.
+  # Em cada rodada, o bot inclui uma delas na busca com esta chance.
+  tendencias:
+    - caneta puff
+    - canetinha puff
+    - bobbie goods
+    - canetinha bobbie goods
+    - livro de colorir bobbie goods
+  chance_tendencia: 0.5    # 0.5 = metade das rodadas
+
+  # Filtros de qualidade ("só promoção boa")
+  desconto_minimo: 30      # % de desconto
+  nota_minima: 4.6         # estrelas
+  vendas_minimas: 100      # unidades já vendidas
+  comissao_minima: 0.03    # 3%
 
 # ------------- MERCADO LIVRE (semiautomático) -------------
-# Você cola os links de afiliado no arquivo fila_mercadolivre.csv
-# e o bot publica 1 por rodada, na ordem.
+# Produtos colados em fila_mercadolivre.csv. O bot publica 1 por vez,
+# intercalando com a Shopee.
 mercadolivre:
   ativo: true
   por_rodada: 1

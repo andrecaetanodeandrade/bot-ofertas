@@ -29,8 +29,8 @@ query Busca($keyword: String, $page: Int, $limit: Int) {
 
 
 def _chamar(payload: dict) -> dict:
-    app_id = os.environ["SHOPEE_APP_ID"]
-    secret = os.environ["SHOPEE_SECRET"]
+    app_id = os.environ["SHOPEE_APP_ID"].strip()
+    secret = os.environ["SHOPEE_SECRET"].strip()
     corpo = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
     ts = str(int(time.time()))
     assinatura = hashlib.sha256(f"{app_id}{ts}{corpo}{secret}".encode()).hexdigest()

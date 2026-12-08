@@ -10,7 +10,7 @@ CHAMADAS = [
     "🤑 PREÇO BOM DEMAIS",
 ]
 
-AVISO = "📌 Link de afiliado: posso receber comissão, sem custo extra pra você."
+AVISO = "Link de afiliado."
 
 
 def _brl(v) -> str:

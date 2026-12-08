@@ -6,8 +6,8 @@ import requests
 
 
 def telegram(texto: str, imagem: str | None) -> None:
-    token = os.environ["TELEGRAM_TOKEN"]
-    canal = os.environ["TELEGRAM_CANAL"]  # ex.: @achadinhosdodia
+    token = os.environ["TELEGRAM_TOKEN"].strip()
+    canal = os.environ["TELEGRAM_CANAL"].strip()  # ex.: @achadinhosdodia
     base = f"https://api.telegram.org/bot{token}"
     r = None
     if imagem and len(texto) <= 1024:

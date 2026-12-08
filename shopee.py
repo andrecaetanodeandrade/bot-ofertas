@@ -46,12 +46,45 @@ def _chamar(payload: dict) -> dict:
     return dados["data"]
 
 
+CAMPOS_COMPLETOS = """
+      itemId productName priceMin priceDiscountRate commissionRate
+      ratingStar sales shopName imageUrl offerLink
+"""
+CAMPOS_MINIMOS = "itemId productName priceMin offerLink imageUrl"
+
+_variante_ok = None  # lembra qual formato funcionou nesta execução
+
+
+def _variantes(palavra: str, limite: int):
+    kw = json.dumps(palavra, ensure_ascii=False)
+    yield "A-variaveis", {"query": QUERY, "variables": {"keyword": palavra, "page": 1, "limit": limite}}
+    yield "B-inline", {"query": f"{{ productOfferV2(keyword: {kw}, sortType: 2, page: 1, limit: {limite}) {{ nodes {{ {CAMPOS_COMPLETOS} }} }} }}"}
+    yield "C-sem-ordem", {"query": f"{{ productOfferV2(keyword: {kw}, page: 1, limit: 20) {{ nodes {{ {CAMPOS_COMPLETOS} }} }} }}"}
+    yield "D-minimo", {"query": f"{{ productOfferV2(keyword: {kw}, limit: 20) {{ nodes {{ {CAMPOS_MINIMOS} }} }} }}"}
+
+
 def buscar(palavra: str, limite: int = 30) -> list[dict]:
-    dados = _chamar({"query": QUERY, "variables": {"keyword": palavra, "page": 1, "limit": limite}})
+    global _variante_ok
+    erros = []
+    variantes = list(_variantes(palavra, limite))
+    if _variante_ok:
+        variantes.sort(key=lambda v: v[0] != _variante_ok)
+    dados = None
+    for nome, payload in variantes:
+        try:
+            dados = _chamar(payload)
+            if _variante_ok != nome:
+                print(f"[shopee] formato que funcionou: {nome}")
+            _variante_ok = nome
+            break
+        except Exception as e:
+            erros.append(f"{nome}: {e}")
+    if dados is None:
+        raise RuntimeError(" | ".join(erros))
     ofertas = []
     for n in dados["productOfferV2"]["nodes"]:
         preco = float(n["priceMin"])
-        desconto = int(n.get("priceDiscountRate") or 0)
+        desconto = int(float(n.get("priceDiscountRate") or 0))
         preco_antigo = round(preco / (1 - desconto / 100), 2) if 0 < desconto < 100 else None
         ofertas.append({
             "id": f"shopee-{n['itemId']}",

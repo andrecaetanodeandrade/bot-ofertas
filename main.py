@@ -6,6 +6,7 @@ Uso:
 """
 import csv
 import json
+import os
 import random
 import sys
 import traceback
@@ -66,6 +67,8 @@ def main() -> None:
     opcoes = list(range(lo, hi + 1))
     pesos = [1 if n == 0 else 2 for n in opcoes]  # pular a hora é menos provável
     qtd = random.choices(opcoes, weights=pesos)[0]
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        qtd = max(qtd, 1)  # rodada manual (botão Run workflow) sempre posta
     restante = cfg.get("limite_diario", 99) - posts_hoje()
     qtd = max(0, min(qtd, restante))
     print(f"Meta desta rodada: {qtd} oferta(s) | já postadas hoje: {posts_hoje()}")

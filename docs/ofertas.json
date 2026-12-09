@@ -1,1 +1,20 @@
-{"ultimo_numero": 0, "ofertas": []}
+{
+ "ultimo_numero": 1,
+ "ofertas": [
+  {
+   "numero": 1,
+   "data": "2026-12-08T22:25-03:00",
+   "loja": "Mercado Livre",
+   "titulo": "Tênis Kappa Pulse Rx",
+   "preco": 119.99,
+   "preco_antigo": 289.99,
+   "desconto": 59,
+   "nota": null,
+   "vendas": null,
+   "imagem": null,
+   "link": "https://meli.la/25WDT4x",
+   "instagram": false
+  }
+ ],
+ "atualizado": "08/12/2026 22:25"
+}

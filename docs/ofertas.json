@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 9,
+ "ultimo_numero": 10,
  "ofertas": [
   {
    "numero": 1,
@@ -142,9 +142,24 @@
    "link": "https://meli.la/1waqjCx",
    "instagram": false,
    "natal": false
+  },
+  {
+   "numero": 10,
+   "data": "2026-12-09T09:37-03:00",
+   "loja": "Shopee",
+   "titulo": "Luminária Solar Parede 108 COB Carregar LED Luz Branco frio Prova D'Água Sensor Presença 3 funções",
+   "preco": 24.69,
+   "preco_antigo": 98.76,
+   "desconto": 75,
+   "nota": 4.7,
+   "vendas": 3273,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rcc9-m68rilu77v4oc4",
+   "link": "https://s.shopee.com.br/6q2uuW9i4h",
+   "instagram": false,
+   "natal": true
   }
  ],
- "atualizado": "09/12/2026 08:43",
+ "atualizado": "09/12/2026 09:37",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

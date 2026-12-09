@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 7,
+ "ultimo_numero": 9,
  "ofertas": [
   {
    "numero": 1,
@@ -110,9 +110,39 @@
    "instagram": true,
    "ig_em": "2026-12-08T22:38-03:00",
    "ig_id": "18347075977275941"
+  },
+  {
+   "numero": 8,
+   "data": "2026-12-09T07:58-03:00",
+   "loja": "Shopee",
+   "titulo": "Bloco de Montar Figura Desenho Animado, Brinquedo Educativo para Meninos e Meninas",
+   "preco": 4.99,
+   "preco_antigo": 124.75,
+   "desconto": 96,
+   "nota": 4.8,
+   "vendas": 1494,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdwt-ly3m9m0ntdn453",
+   "link": "https://s.shopee.com.br/8KriaW5aCA",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 9,
+   "data": "2026-12-09T07:58-03:00",
+   "loja": "Mercado Livre",
+   "titulo": "Creatina Dark Lab 300g Refil",
+   "preco": 37.92,
+   "preco_antigo": 78.9,
+   "desconto": 52,
+   "nota": null,
+   "vendas": null,
+   "imagem": null,
+   "link": "https://meli.la/1waqjCx",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "08/12/2026 22:38",
+ "atualizado": "09/12/2026 07:58",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

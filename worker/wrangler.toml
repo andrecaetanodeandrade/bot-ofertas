@@ -1,0 +1,15 @@
+# Configuração do robô na Cloudflare (usada pelo deploy automático do GitHub)
+name = "comprainteligente-robo"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+keep_vars = true
+
+[[kv_namespaces]]
+binding = "RESP"
+id = "82fa7c6565774079a94005d322fdf5ad"
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[observability]
+enabled = true

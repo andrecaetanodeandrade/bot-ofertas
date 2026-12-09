@@ -88,8 +88,8 @@ async function tratarComentario(c, env, dados) {
     if (termo.length >= 3) {
       const achados = await buscarShopee(termo, env);
       direct = textoBusca(termo, achados);
-      publico = achados.length ? "Te mandei as melhores ofertas no direct! 📩"
-                               : "Não achei promoção boa pra isso agora 😕 Tenta com outras palavras?";
+      publico = achados.length ? "Te mandei as melhores opções no direct! 📩"
+                               : "Não achei esse produto agora 😕 Tenta descrever de outro jeito?";
     } else {
       direct = `Oi! 😊 Me diz o produto que você procura com um pouco mais de detalhe (ex.: "mixer walita 800w") que eu busco as melhores ofertas pra você.`;
       publico = "Me conta o produto com mais detalhes que eu busco pra você 😉";
@@ -151,15 +151,20 @@ function textoQuero(ofertas) {
 
 function textoBusca(termo, achados) {
   if (!achados.length) {
-    return `Busquei "${termo}" na Shopee e não encontrei nenhuma promoção boa agora 😕\n` +
-           `Tente com outras palavras (marca + tipo de produto) ou veja as ofertas do dia: ${VITRINE}`;
+    return `Busquei "${termo}" na Shopee e não encontrei esse produto agora 😕\n` +
+           `Tente descrever de outro jeito (tipo de produto + marca) ou veja as ofertas do dia: ${VITRINE}`;
   }
-  const l = [`🔎 Busquei "${termo}" na Shopee. As melhores ofertas agora:`];
+  const temPromo = achados.some(o => o.desconto >= 15);
+  const l = [temPromo
+    ? `🔎 Busquei "${termo}" na Shopee. As melhores ofertas agora:`
+    : `🔎 Busquei "${termo}" na Shopee. Não encontrei promoções fortes pra esse produto agora, mas estas são as opções com melhor custo-benefício (bem avaliadas e com bom preço):`];
   achados.forEach((o, i) => {
     const desc = o.desconto ? ` (-${o.desconto}%)` : "";
     const nota = o.nota ? ` · ⭐ ${o.nota.toFixed(1).replace(".", ",")}` : "";
-    l.push(`\n${i + 1}) ${curto(o.titulo, 65)}\n${brl(o.preco)}${desc}${nota}\n${o.link}`);
+    const vendas = o.vendas >= 50 ? ` · ${o.vendas}+ vendidos` : "";
+    l.push(`\n${i + 1}) ${curto(o.titulo, 65)}\n${brl(o.preco)}${desc}${nota}${vendas}\n${o.link}`);
   });
+  if (!temPromo) l.push("\nVale salvar e conferir de novo nos próximos dias: o preço pode baixar.");
   l.push(`\nPreços de ${agoraBR()}: confira na loja antes de comprar.`);
   if (new Date().toISOString().slice(0, 10) <= FIM_NATAL) l.push("📦 Confira o prazo de entrega pro seu CEP.");
   l.push("Links de afiliado.");
@@ -173,6 +178,15 @@ async function sha256hex(txt) {
 }
 
 async function shopee(env, query) {
+  let ultimoErro;
+  for (let i = 0; i < 3; i++) {          // a Shopee às vezes devolve "System Error" momentâneo
+    try { return await shopeeUmaVez(env, query); }
+    catch (e) { ultimoErro = e; await new Promise(r => setTimeout(r, 400)); }
+  }
+  throw ultimoErro;
+}
+
+async function shopeeUmaVez(env, query) {
   const corpo = JSON.stringify({ query });
   const ts = Math.floor(Date.now() / 1000).toString();
   const appId = env.SHOPEE_APP_ID.trim();
@@ -188,41 +202,70 @@ async function shopee(env, query) {
   return j.data;
 }
 
+/** Variações da busca: a frase original e versões mais simples (medidas reescritas, sem números). */
+export function variacoesBusca(termo) {
+  const v = [termo];
+  const medida = termo.replace(/(\d+)[,.](\d+)\s*m\b/gi, (_, a, b) => `${a}${b.padEnd(2, "0")}cm`);
+  if (medida !== termo) v.push(medida);
+  const ponto = termo.replace(/(\d+),(\d+)/g, "$1.$2");
+  if (ponto !== termo) v.push(ponto);
+  const semNumeros = termo.replace(/\S*\d\S*/g, " ").replace(/\s+/g, " ").trim();
+  if (semNumeros && semNumeros !== termo && semNumeros.length >= 3) v.push(semNumeros);
+  const palavras = semNumeros.split(" ").filter(p => p.length > 2);
+  if (palavras.length > 2) v.push(palavras.slice(0, 2).join(" "));
+  return [...new Set(v)];
+}
+
 async function buscarShopee(termo, env) {
-  const kw = JSON.stringify(termo);
   const campos = "itemId productName priceMin priceDiscountRate ratingStar sales offerLink";
-  const consultas = [
-    `{ productOfferV2(keyword: ${kw}, page: 1, limit: 40) { nodes { ${campos} } } }`,
-    `{ productOfferV2(keyword: ${kw}, limit: 20) { nodes { itemId productName priceMin offerLink } } }`,
-  ];
-  let nodes = [];
-  for (const q of consultas) {
-    try { nodes = (await shopee(env, q)).productOfferV2.nodes || []; break; }
-    catch (e) { console.log("shopee", e.message); }
+  const vistos = new Map();
+  for (const t of variacoesBusca(termo)) {
+    const kw = JSON.stringify(t);
+    let nodes = [];
+    for (const q of [`{ productOfferV2(keyword: ${kw}, page: 1, limit: 40) { nodes { ${campos} } } }`,
+                     `{ productOfferV2(keyword: ${kw}, limit: 20) { nodes { itemId productName priceMin offerLink } } }`]) {
+      try { nodes = (await shopee(env, q)).productOfferV2.nodes || []; break; }
+      catch (e) { console.log("shopee", t, e.message); }
+    }
+    for (const n of nodes) if (!vistos.has(n.itemId)) vistos.set(n.itemId, n);
+    if (escolherMelhores(termo, [...vistos.values()]).length >= 3) break;
   }
-  return escolherMelhores(termo, nodes);
+  return escolherMelhores(termo, [...vistos.values()]);
 }
 
 function normalizar(t) {
   return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
 
-/** Escolhe até 3 ofertas: relevantes para o que a pessoa pediu, bem avaliadas e com desconto. */
+/** Escolhe até 3 opções: relevantes para o pedido; prefere bem avaliadas e com desconto,
+ *  mas, se não houver, entrega o melhor custo-benefício que encontrou. */
 export function escolherMelhores(termo, nodes) {
-  const palavras = normalizar(termo).split(/\s+/).filter(p => p.length > 1);
+  const todas = normalizar(termo).split(/\s+/).filter(p => p.length > 1);
+  const palavras = todas.filter(p => /[a-z]/.test(p) && !/\d/.test(p));     // "buffet"
+  const numeros = todas.filter(p => /\d/.test(p)).map(p => p.replace(/\D/g, "")); // "140"
   const pontuadas = nodes.map(n => {
     const nome = normalizar(n.productName);
+    const nomeDigitos = nome.replace(/[^\d]/g, " ");
     const casam = palavras.filter(p => nome.includes(p)).length;
-    const rel = palavras.length ? casam / palavras.length : 0;
+    const rel = palavras.length ? casam / palavras.length : 1;
+    const bonusNum = numeros.filter(x => x && nomeDigitos.split(/\s+/).includes(x)).length;
     const nota = Number(n.ratingStar || 0), vendas = Number(n.sales || 0);
     const desconto = Math.round(Number(n.priceDiscountRate || 0));
-    const score = rel * 10 + desconto / 15 + Math.log10(vendas + 1) + (nota >= 4.7 ? 1 : 0);
+    const score = rel * 10 + bonusNum * 2 + desconto / 15 + Math.log10(vendas + 1) + (nota >= 4.7 ? 1 : 0);
     return { titulo: n.productName, preco: Number(n.priceMin), desconto, nota, vendas, link: n.offerLink, rel, score };
-  });
-  return pontuadas
-    .filter(o => o.link && o.preco > 0 && o.rel >= 0.5 && (o.nota === 0 || o.nota >= 4.3))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3);
+  }).filter(o => o.link && o.preco > 0);
+  const ordenar = l => l.sort((a, b) => b.score - a.score).slice(0, 3);
+  // do mais exigente ao mais flexível
+  const niveis = [
+    o => o.rel >= 0.5 && (o.nota === 0 || o.nota >= 4.3),
+    o => o.rel >= 0.5,
+    o => o.rel > 0,
+  ];
+  for (const f of niveis) {
+    const r = ordenar(pontuadas.filter(f));
+    if (r.length) return r;
+  }
+  return [];
 }
 
 // ---------------------------------------------------------------- utilidades
@@ -247,4 +290,4 @@ async function api(env, metodo, caminho, params, json) {
   return j;
 }
 
-export const _teste = { limparBusca, textoBusca, textoQuero, tratarComentario };
+export const _teste = { limparBusca, textoBusca, textoQuero, tratarComentario, variacoesBusca };

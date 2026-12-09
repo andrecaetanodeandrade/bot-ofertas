@@ -176,3 +176,26 @@ def salvar(oferta: dict, numero: int, destino: Path) -> Path:
     destino.parent.mkdir(parents=True, exist_ok=True)
     gerar(oferta, numero).save(destino, "JPEG", quality=90)
     return destino
+
+
+SW, SH = 1080, 1920
+
+
+def story(imagem_post: Image.Image, numero=None, titulo_topo="OFERTA DO MOMENTO") -> Image.Image:
+    """Story 1080x1920: a arte do post no centro, com chamada pro link da bio."""
+    img = gradiente(SW, SH).convert("RGBA")
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((SW / 2 - 330, 150, SW / 2 + 330, 240), 45, fill=AZUL)
+    d.text((SW / 2, 195), titulo_topo, font=fonte("Bold", 40), fill=AMARELO, anchor="mm")
+    post = imagem_post.convert("RGB").resize((920, 1150), Image.LANCZOS)
+    m = Image.new("L", post.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, post.width - 1, post.height - 1), 40, fill=255)
+    sombra = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sombra).rounded_rectangle((80, 310, 1000, 1460), 40, fill=(60, 10, 20, 90))
+    img.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(20)))
+    img.paste(post, (80, 290), m)
+    d = ImageDraw.Draw(img)
+    d.text((SW / 2, 1560), "Toque no perfil e abra", font=fonte("SemiBold", 46), fill=BRANCO, anchor="mm")
+    txt = f"o link da bio: oferta #{numero}" if numero else "o link da bio"
+    d.text((SW / 2, 1630), txt, font=fonte("ExtraBold", 54), fill=AMARELO, anchor="mm")
+    return img.convert("RGB")

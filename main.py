@@ -173,9 +173,44 @@ def postar_instagram(cfg: dict) -> None:
         media_id = publicar.instagram(textos.instagram(o, n), url)
         vitrine.marcar_instagram(n, media_id)
         print(f"Instagram: oferta #{n} publicada ({o['titulo'][:50]})")
+        postar_story(RAIZ / rel, f"docs/img/story-{n}.jpg", numero=n)
     except Exception:
         print(f"[erro] Instagram falhou na oferta #{n}")
         traceback.print_exc()
+
+
+def postar_story(arte_post: Path, rel_story: str, numero=None, titulo="OFERTA DO MOMENTO") -> None:
+    if not cfg_global.get("instagram", {}).get("stories", True):
+        return
+    try:
+        from PIL import Image
+        arte.story(Image.open(arte_post), numero, titulo).save(RAIZ / rel_story, "JPEG", quality=90)
+        vitrine.enviar_para_github(f"Story {rel_story}")
+        time.sleep(8)
+        publicar.instagram_story(vitrine.url_publica(rel_story))
+        print(f"Instagram: story publicado ({rel_story})")
+    except Exception:
+        print("[erro] story falhou")
+        traceback.print_exc()
+
+
+def postar_fixados() -> None:
+    """Publica os 2 posts que ficam fixados no perfil (rodar uma vez, pelo botão)."""
+    base = "docs/img/fixos/"
+    leg1 = ("Pare de pagar caro no que você já ia comprar 💸\n\n"
+            "Todo dia a gente garimpa ofertas na Shopee e no Mercado Livre e só posta o que tem desconto de verdade, "
+            "nota alta e muita gente comprando.\n\n"
+            "👉 Siga o perfil e ative as notificações pra não perder nenhuma.\n"
+            "🔢 Viu uma oferta? Busque o número no link da bio.\n"
+            "📲 Tudo em tempo real no nosso Telegram (link na bio).\n\n"
+            "Links de afiliado.\n\n#achadinhos #promoção #ofertas #shopee #mercadolivre #compraInteligente")
+    leg2 = ("Promoção boa acaba rápido ⚡\n\n"
+            "No Telegram você recebe cada oferta na hora, de graça. Toque no link da bio e entre no canal "
+            "Compra Inteligente.\n\n#achadinhos #promoções #telegram #ofertasdodia")
+    urls = [vitrine.url_publica(base + f"fixado1-como-funciona-{i}.jpg") for i in (1, 2, 3)]
+    print("Fixado 1:", publicar.instagram_carrossel(leg1, urls))
+    time.sleep(5)
+    print("Fixado 2:", publicar.instagram(leg2, vitrine.url_publica(base + "fixado2-telegram.jpg")))
 
 
 def repo_publico() -> bool:
@@ -226,6 +261,8 @@ def postar_carrossel(cfg: dict) -> bool:
         for n in numeros:
             vitrine.marcar_instagram(n, media_id)
         print(f"Instagram: carrossel '{tipo}' publicado com as ofertas {numeros}")
+        postar_story(RAIZ / rels[0], f"docs/img/story-carrossel-{numeros[0]}.jpg",
+                     titulo="NOVO POST NO FEED")
         return True
     except Exception:
         print("[erro] carrossel falhou")
@@ -233,8 +270,15 @@ def postar_carrossel(cfg: dict) -> bool:
         return False
 
 
+cfg_global: dict = {}
+
+
 def main() -> None:
     cfg = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
+    cfg_global.update(cfg)
+    if os.environ.get("ACAO") == "fixados":
+        postar_fixados()
+        return
     try:
         if os.environ.get("ACAO") != "carrossel":
             postar_ofertas(cfg)

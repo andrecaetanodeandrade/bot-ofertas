@@ -85,3 +85,23 @@ def instagram_carrossel(legenda: str, image_urls: list[str]) -> str:
     if not r.ok:
         raise RuntimeError(f"Instagram (publicar carrossel): {r.text}")
     return r.json()["id"]
+
+
+def instagram_story(image_url: str) -> str:
+    ig_id = os.environ["IG_USER_ID"].strip()
+    token = os.environ["IG_TOKEN"].strip()
+    base = "https://graph.facebook.com/v22.0"
+    r = requests.post(f"{base}/{ig_id}/media", data={"image_url": image_url, "media_type": "STORIES",
+                                                     "access_token": token}, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"Instagram (story): {r.text}")
+    cid = r.json()["id"]
+    for _ in range(12):
+        st = requests.get(f"{base}/{cid}", params={"fields": "status_code", "access_token": token}, timeout=30)
+        if st.ok and st.json().get("status_code") == "FINISHED":
+            break
+        time.sleep(4)
+    r = requests.post(f"{base}/{ig_id}/media_publish", data={"creation_id": cid, "access_token": token}, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"Instagram (publicar story): {r.text}")
+    return r.json()["id"]

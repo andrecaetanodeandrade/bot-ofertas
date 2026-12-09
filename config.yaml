@@ -81,6 +81,7 @@ instagram:
   ativo: true
   max_por_dia: 5          # posts no feed por dia (só as melhores ofertas)
   intervalo_minutos: 150  # tempo mínimo entre um post e outro
+  stories: true           # cada post do feed também vira story
   hora_inicio: 9
   hora_fim: 21
 

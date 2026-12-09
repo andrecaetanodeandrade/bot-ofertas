@@ -257,8 +257,10 @@
    "vendas": 4578,
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820la-mu7g0m7pk9vl21",
    "link": "https://s.shopee.com.br/9AQpxxO7VP",
-   "instagram": false,
-   "natal": false
+   "instagram": true,
+   "natal": false,
+   "ig_em": "2026-12-09T15:21-03:00",
+   "ig_id": "18143189581727135"
   },
   {
    "numero": 17,
@@ -276,7 +278,7 @@
    "natal": false
   }
  ],
- "atualizado": "09/12/2026 13:46",
+ "atualizado": "09/12/2026 15:21",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

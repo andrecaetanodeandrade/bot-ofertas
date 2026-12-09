@@ -1,8 +1,8 @@
 name: Responder QUERO
 
+# Desligado: agora quem responde os comentários é o robô da Cloudflare (worker/worker.js).
+# Fica só o botão manual, como reserva.
 on:
-  schedule:
-    - cron: "*/15 * * * *"   # a cada 15 minutos
   workflow_dispatch: {}
 
 permissions:

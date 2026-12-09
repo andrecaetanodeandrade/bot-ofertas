@@ -21,6 +21,8 @@ const VITRINE = "https://comprainteligentepromo.github.io/ofertas/";
 const QUERO = /\b(quero|link|manda|valor|pre[çc]o)\b/i;
 const FIM_NATAL = "2026-12-20";
 const emAndamento = new Set();
+const CRON_BOT = "7 * * * *";   // de hora em hora: acorda o bot de postagens no GitHub
+const REPO = "comprainteligentepromo/ofertas";
 
 export default {
   async fetch(req, env, ctx) {
@@ -55,10 +57,29 @@ export default {
     return new Response("método não suportado", { status: 405 });
   },
 
-  async scheduled(_evt, env, ctx) {
+  async scheduled(evt, env, ctx) {
+    if (evt.cron === CRON_BOT) {
+      ctx.waitUntil(acordarBot(env).catch(e => console.log("erro ao acordar o bot", e.message)));
+      return;
+    }
     ctx.waitUntil(varrerPostsRecentes(env).catch(e => console.log("erro varredura", e.message)));
   },
 };
+
+// ---------------------------------------------------------------- relógio do bot
+/** Dispara o "Postar ofertas" no GitHub na hora certa (o agendamento do GitHub atrasa/pula). */
+async function acordarBot(env) {
+  if (!env.GH_TOKEN) { console.log("GH_TOKEN não configurado"); return; }
+  const hora = Number(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo", hour: "numeric", hour12: false }));
+  if (hora < 8 || hora > 22) return;
+  const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/postar.yml/dispatches`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.GH_TOKEN.trim()}`, Accept: "application/vnd.github+json",
+               "User-Agent": "comprainteligente-robo", "X-GitHub-Api-Version": "2022-11-28" },
+    body: JSON.stringify({ ref: "main", inputs: { acao: "normal", origem: "cloudflare" } }),
+  });
+  console.log("acordar bot:", r.status);
+}
 
 // ---------------------------------------------------------------- entrada
 async function processarWebhook(corpo, env) {

@@ -19,6 +19,7 @@ from pathlib import Path
 
 import yaml
 
+import alerta
 import arte
 import carrossel
 import reels
@@ -209,6 +210,7 @@ def postar_story(arte_post: Path, rel_story: str, numero=None, titulo="OFERTA DO
     except Exception:
         print("[erro] story falhou")
         traceback.print_exc()
+        alerta.erro("story do Instagram", traceback.format_exc(limit=1))
         return None
 
 
@@ -300,6 +302,7 @@ def postar_carrossel(cfg: dict) -> bool:
     except Exception:
         print("[erro] carrossel falhou")
         traceback.print_exc()
+        alerta.erro("carrossel do Instagram", traceback.format_exc(limit=1))
         return False
 
 
@@ -362,12 +365,21 @@ def postar_reel(cfg: dict) -> bool:
     except Exception:
         print("[erro] Reel falhou")
         traceback.print_exc()
+        alerta.erro("Reel do Instagram", traceback.format_exc(limit=1))
         return False
 
 
 def main() -> None:
     cfg = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
     cfg_global.update(cfg)
+    acao = os.environ.get("ACAO") or "normal"
+    evento = os.environ.get("GITHUB_EVENT_NAME", "")
+    automatico = evento == "schedule" or os.environ.get("ORIGEM") == "cloudflare"
+    if acao == "normal" and automatico and not TESTE:
+        ultima = vitrine.carregar().get("ultima_rodada")
+        if ultima and vitrine.agora() - datetime.fromisoformat(ultima) < timedelta(minutes=40):
+            print(f"Já rodou às {ultima[11:16]}: pulando para não repetir o horário.")
+            return
     if os.environ.get("ACAO") == "fixados":
         postar_fixados()
         return
@@ -386,6 +398,11 @@ def main() -> None:
             fez = postar_reel(cfg) or fez
         if not fez and acao in (None, "", "normal"):
             postar_instagram(cfg)
+        if acao in (None, "", "normal") and not TESTE:
+            dados = vitrine.carregar()
+            dados["ultima_rodada"] = vitrine.agora().isoformat(timespec="minutes")
+            vitrine.salvar(dados)
+            alerta.resumo_do_dia(cfg)
 
 
 if __name__ == "__main__":

@@ -94,7 +94,7 @@ carrossel:
   ativo: true
   mostrar_preco: false    # feed sem preço: o preço atualizado fica no link
   hora_inicio: 12         # almoço (o Reel fica com o horário nobre, 19h)
-  hora_fim: 14
+  hora_fim: 17            # se falhar ao meio-dia, tenta de novo até as 17h
   itens: 5
   preco_max: 50
   desconto_minimo: 20
@@ -145,5 +145,5 @@ natal:
 reels:
   ativo: true
   hora_inicio: 19
-  hora_fim: 21
+  hora_fim: 22            # se falhar às 19h, tenta de novo até as 22h
   itens: 5

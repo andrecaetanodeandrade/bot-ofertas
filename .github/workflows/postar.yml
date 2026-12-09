@@ -12,6 +12,10 @@ on:
         type: choice
         options: [normal, carrossel, reel, fixados, busca]
         default: normal
+      origem:
+        description: "Quem disparou"
+        type: string
+        default: manual
 
 permissions:
   contents: write
@@ -39,6 +43,8 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           ACAO: ${{ inputs.acao }}
+          ORIGEM: ${{ inputs.origem }}
+          TELEGRAM_ADMIN: ${{ secrets.TELEGRAM_ADMIN }}
         run: python main.py
       - name: Salvar histórico
         run: |

@@ -9,7 +9,7 @@ binding = "RESP"
 id = "82fa7c6565774079a94005d322fdf5ad"
 
 [triggers]
-crons = ["*/10 * * * *"]
+crons = ["*/10 * * * *", "7 * * * *"]
 
 [observability]
 enabled = true

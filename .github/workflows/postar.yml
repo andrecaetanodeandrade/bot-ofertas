@@ -10,7 +10,7 @@ on:
       acao:
         description: "O que fazer"
         type: choice
-        options: [normal, carrossel, reel, fixados, busca]
+        options: [normal, carrossel, reel, fixados, busca, teste]
         default: normal
       origem:
         description: "Quem disparou"

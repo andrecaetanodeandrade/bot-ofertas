@@ -380,6 +380,10 @@ def main() -> None:
         if ultima and vitrine.agora() - datetime.fromisoformat(ultima) < timedelta(minutes=40):
             print(f"Já rodou às {ultima[11:16]}: pulando para não repetir o horário.")
             return
+    if acao == "teste":
+        alerta.avisar("✅ Teste do bot Compra Inteligente: os alertas e o resumo diário vão chegar aqui.")
+        print("mensagem de teste enviada" if os.environ.get("TELEGRAM_ADMIN") else "TELEGRAM_ADMIN vazio")
+        return
     if os.environ.get("ACAO") == "fixados":
         postar_fixados()
         return

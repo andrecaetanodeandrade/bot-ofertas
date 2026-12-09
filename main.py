@@ -187,7 +187,7 @@ def postar_instagram(cfg: dict) -> None:
         url = vitrine.url_publica(rel)
         time.sleep(10)  # dá tempo do GitHub servir o arquivo
         media_id = publicar.instagram(textos.instagram(o, n), url)
-        vitrine.marcar_instagram(n, media_id)
+        vitrine.marcar_instagram(n, media_id, "feed")
         print(f"Instagram: oferta #{n} publicada ({o['titulo'][:50]})")
         postar_story(RAIZ / rel, f"docs/img/story-{n}.jpg", numero=n)
     except Exception:
@@ -292,7 +292,7 @@ def postar_carrossel(cfg: dict) -> bool:
                                                 [vitrine.url_publica(r) for r in rels])
         carrossel.registrar_feito(tipo, numeros, media_id)
         for n in numeros:
-            vitrine.marcar_instagram(n, media_id)
+            vitrine.marcar_instagram(n, media_id, "carrossel")
         print(f"Instagram: carrossel '{tipo}' publicado com as ofertas {numeros}")
         postar_story(RAIZ / rels[0], f"docs/img/story-carrossel-{numeros[0]}.jpg",
                      titulo="NOVO POST NO FEED")
@@ -356,7 +356,7 @@ def postar_reel(cfg: dict) -> bool:
         dados.setdefault("reels", {})[hoje] = {"tipo": tipo, "ofertas": numeros, "ig_id": media_id}
         vitrine.salvar(dados)
         for n in numeros:
-            vitrine.marcar_instagram(n, media_id)
+            vitrine.marcar_instagram(n, media_id, "reel")
         print(f"Instagram: Reel '{tipo}' publicado com as ofertas {numeros}")
         return True
     except Exception:

@@ -29,6 +29,20 @@ query Busca($keyword: String, $page: Int, $limit: Int) {
 
 
 def _chamar(payload: dict) -> dict:
+    """Chama a API; a Shopee às vezes responde "System Error" momentâneo, então tenta de novo."""
+    erro = None
+    for tentativa in range(3):
+        try:
+            return _chamar_uma_vez(payload)
+        except RuntimeError as e:
+            erro = e
+            if "System Error" not in str(e):
+                raise
+            time.sleep(1 + tentativa)
+    raise erro
+
+
+def _chamar_uma_vez(payload: dict) -> dict:
     app_id = os.environ["SHOPEE_APP_ID"].strip()
     secret = os.environ["SHOPEE_SECRET"].strip()
     corpo = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)

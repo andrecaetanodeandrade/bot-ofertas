@@ -118,8 +118,7 @@ def buscar_itens(tipo: str, cfg: dict, hist: dict) -> list[dict]:
         termos = random.sample(pal, min(8, len(pal)))
     else:
         termos = random.sample(sc["palavras_chave"], min(8, len(sc["palavras_chave"])))
-    filtros = dict(sc, desconto_minimo=cc.get("desconto_minimo", 20))
-    por_termo = []
+    brutos = []
     for p in termos:
         try:
             res = shopee.buscar(p)
@@ -128,7 +127,15 @@ def buscar_itens(tipo: str, cfg: dict, hist: dict) -> list[dict]:
             continue
         if tipo == "ate50":
             res = [o for o in res if o["preco"] and o["preco"] <= cc.get("preco_max", 50)]
-        por_termo.append([o for o in shopee.filtrar(res, filtros) if o["id"] not in hist and o.get("imagem")])
+        brutos.append(res)
+    # filtros do mais exigente ao mais flexível, até achar produtos suficientes
+    niveis = [dict(sc, desconto_minimo=cc.get("desconto_minimo", 20)),
+              dict(sc, desconto_minimo=10, vendas_minimas=50, comissao_minima=0.02),
+              dict(sc, desconto_minimo=0, nota_minima=4.5, vendas_minimas=20, comissao_minima=0)]
+    for filtros in niveis:
+        por_termo = [[o for o in shopee.filtrar(res, filtros) if o["id"] not in hist and o.get("imagem")] for res in brutos]
+        if sum(len(l) for l in por_termo) >= 3:
+            break
     # variedade: pega a melhor de cada busca, depois a 2ª de cada, e assim por diante
     itens, vistos, nomes = [], set(), set()
     for rodada in range(10):

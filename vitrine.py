@@ -65,7 +65,7 @@ def escolher_para_instagram(cfg_ig: dict, manual: bool = False):
     dados = carregar()
     hoje = agora().date().isoformat()
     do_dia = [o for o in dados["ofertas"] if o["data"].startswith(hoje)]
-    postadas = [o for o in do_dia if o.get("instagram")]
+    postadas = [o for o in do_dia if o.get("instagram") and o.get("ig_tipo") == "story"]
     if len(postadas) >= cfg_ig.get("max_por_dia", 5):
         print("[instagram] limite diário atingido")
         return None
@@ -83,13 +83,14 @@ def escolher_para_instagram(cfg_ig: dict, manual: bool = False):
     return max(candidatas, key=lambda o: (o.get("desconto") or 0, o.get("vendas") or 0))
 
 
-def marcar_instagram(numero: int, media_id: str) -> None:
+def marcar_instagram(numero: int, media_id: str, tipo: str = "story") -> None:
     dados = carregar()
     for o in dados["ofertas"]:
         if o["numero"] == numero:
             o["instagram"] = True
             o["ig_em"] = agora().isoformat(timespec="minutes")
             o["ig_id"] = media_id
+            o["ig_tipo"] = tipo
     salvar(dados)
 
 

@@ -49,6 +49,7 @@ def instagram(o: dict, numero: int) -> str:
     if o.get("nota"):
         t.append(f"⭐ {_nota(o['nota'])}" + (f"  ·  {o['vendas']}+ vendidos" if o.get("vendas") else ""))
     t += ["", f"👉 Link na bio: procure a oferta #{numero}",
+          "💬 Comente QUERO que a gente te ajuda a achar",
           "📲 No Telegram você recebe tudo na hora (link na bio)", "",
           f"{o['loja']} · {AVISO} Preço e estoque podem mudar.", "", HASHTAGS]
     return "\n".join(t)

@@ -135,6 +135,7 @@ def legenda(tipo: str, itens: list[dict], numeros: list[int]) -> str:
     for o, n in zip(itens, numeros):
         linhas.append(f"#{n} · {o['titulo'][:60]} · {arte.brl(o['preco'])} (-{o['desconto']}%)")
     linhas += ["", "👉 Link na bio: busque o número da oferta",
+               "💬 Comente QUERO que a gente te ajuda a achar",
                "📲 Todas as ofertas na hora no Telegram (link na bio)",
                "💾 Salve pra não perder e mande pra quem vai gostar", "",
                "Links de afiliado. Preço e estoque podem mudar.", "",

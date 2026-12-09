@@ -94,3 +94,10 @@ carrossel:
   itens: 5
   preco_max: 50
   desconto_minimo: 20
+
+# ---------------- "COMENTE QUERO" (Instagram) ----------------
+# Responde quem comenta QUERO. Com direct_liberado: true (depois da análise da Meta),
+# também manda o link no direct.
+quero:
+  ativo: true
+  direct_liberado: false

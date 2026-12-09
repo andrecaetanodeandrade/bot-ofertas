@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 17,
+ "ultimo_numero": 18,
  "ofertas": [
   {
    "numero": 1,
@@ -276,9 +276,24 @@
    "link": "https://meli.la/2wB9fXX",
    "instagram": false,
    "natal": false
+  },
+  {
+   "numero": 18,
+   "data": "2026-12-09T17:20-03:00",
+   "loja": "Shopee",
+   "titulo": "Kit Body Splash Masculino Shakan 60ml Kayrox Madeira Ouro Prata Intenso Essencias Masculino Presente",
+   "preco": 17.9,
+   "preco_antigo": 71.6,
+   "desconto": 75,
+   "nota": 4.7,
+   "vendas": 274,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lr-mpnwy5qdr6rn3b",
+   "link": "https://s.shopee.com.br/2BH5XccSbE",
+   "instagram": false,
+   "natal": true
   }
  ],
- "atualizado": "09/12/2026 15:21",
+ "atualizado": "09/12/2026 17:20",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

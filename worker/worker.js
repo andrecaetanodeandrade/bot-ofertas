@@ -26,6 +26,21 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     // Verificação do webhook pela Meta
+    if (req.method === "GET" && url.pathname === "/diagnostico") {
+      // Mostra só contagens e mensagens de erro (sem produtos e sem chaves)
+      const termo = (url.searchParams.get("q") || "fone bluetooth").slice(0, 60);
+      const info = { termo, variacoes: variacoesBusca(termo), chaves: {
+        SHOPEE_APP_ID: !!env.SHOPEE_APP_ID, SHOPEE_SECRET: !!env.SHOPEE_SECRET,
+        tam_app_id: (env.SHOPEE_APP_ID || "").trim().length, tam_secret: (env.SHOPEE_SECRET || "").trim().length } , tentativas: [] };
+      for (const t of info.variacoes) {
+        try {
+          const d = await shopeeUmaVez(env, `{ productOfferV2(keyword: ${JSON.stringify(t)}, page: 1, limit: 40) { nodes { itemId productName ratingStar priceDiscountRate } } }`);
+          const nodes = d.productOfferV2.nodes || [];
+          info.tentativas.push({ t, resultados: nodes.length, escolhidos: escolherMelhores(termo, nodes.map(n => ({ ...n, priceMin: "1", offerLink: "x" }))).length });
+        } catch (e) { info.tentativas.push({ t, erro: String(e.message).slice(0, 200) }); }
+      }
+      return new Response(JSON.stringify(info, null, 1), { headers: { "Content-Type": "application/json; charset=utf-8" } });
+    }
     if (req.method === "GET") {
       if (url.searchParams.get("hub.verify_token") === env.VERIFY_TOKEN) {
         return new Response(url.searchParams.get("hub.challenge") || "", { status: 200 });

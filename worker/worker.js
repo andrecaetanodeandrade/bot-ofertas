@@ -101,7 +101,13 @@ async function tratarComentario(c, env, dados) {
   if (ehBusca) {
     const termo = limparBusca(c.text);
     if (termo.length >= 3) {
-      const achados = await buscarShopee(termo, env);
+      let achados = null;
+      try { achados = await buscarShopee(termo, env); } catch (e) { console.log("busca falhou", e.message); }
+      if (achados === null) {
+        // erro do nosso lado ou da Shopee: não marca como respondido, tenta de novo na próxima verificação
+        emAndamento.delete(c.id);
+        return;
+      }
       direct = textoBusca(termo, achados);
       publico = achados.length ? "Te mandei as melhores opções no direct! 📩"
                                : "Não achei esse produto agora 😕 Tenta descrever de outro jeito?";
@@ -234,17 +240,19 @@ export function variacoesBusca(termo) {
 async function buscarShopee(termo, env) {
   const campos = "itemId productName priceMin priceDiscountRate ratingStar sales offerLink";
   const vistos = new Map();
+  let algumaRespondeu = false;
   for (const t of variacoesBusca(termo)) {
     const kw = JSON.stringify(t);
     let nodes = [];
     for (const q of [`{ productOfferV2(keyword: ${kw}, page: 1, limit: 40) { nodes { ${campos} } } }`,
                      `{ productOfferV2(keyword: ${kw}, limit: 20) { nodes { itemId productName priceMin offerLink } } }`]) {
-      try { nodes = (await shopee(env, q)).productOfferV2.nodes || []; break; }
+      try { nodes = (await shopee(env, q)).productOfferV2.nodes || []; algumaRespondeu = true; break; }
       catch (e) { console.log("shopee", t, e.message); }
     }
     for (const n of nodes) if (!vistos.has(n.itemId)) vistos.set(n.itemId, n);
     if (escolherMelhores(termo, [...vistos.values()]).length >= 3) break;
   }
+  if (!algumaRespondeu) throw new Error("Shopee indisponível");
   return escolherMelhores(termo, [...vistos.values()]);
 }
 

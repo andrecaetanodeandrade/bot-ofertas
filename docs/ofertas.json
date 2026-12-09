@@ -123,8 +123,10 @@
    "vendas": 1494,
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdwt-ly3m9m0ntdn453",
    "link": "https://s.shopee.com.br/8KriaW5aCA",
-   "instagram": false,
-   "natal": false
+   "instagram": true,
+   "natal": false,
+   "ig_em": "2026-12-09T07:58-03:00",
+   "ig_id": "17938571166143132"
   },
   {
    "numero": 9,

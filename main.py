@@ -20,6 +20,7 @@ from pathlib import Path
 import yaml
 
 import arte
+import carrossel
 import mercadolivre
 import publicar
 import shopee
@@ -177,12 +178,69 @@ def postar_instagram(cfg: dict) -> None:
         traceback.print_exc()
 
 
+def repo_publico() -> bool:
+    try:
+        import requests
+        return requests.head(vitrine.url_publica("docs/logo.png"), timeout=15).status_code == 200
+    except Exception:
+        return False
+
+
+def postar_carrossel(cfg: dict) -> bool:
+    """Publica o carrossel do dia, se for a hora. Retorna True se publicou."""
+    cc = cfg.get("carrossel", {})
+    forcar = os.environ.get("ACAO") == "carrossel"
+    if not cc.get("ativo") or TESTE or not cfg.get("instagram", {}).get("ativo"):
+        return False
+    hora = vitrine.agora().hour
+    if not forcar and (carrossel.ja_feito_hoje() or not (cc.get("hora_inicio", 19) <= hora <= cc.get("hora_fim", 21))):
+        return False
+    if not repo_publico():
+        print("[carrossel] repositório não está público")
+        return False
+    tipo = carrossel.tipo_de_hoje()
+    hist = carregar_historico()
+    itens = carrossel.buscar_itens(tipo, cfg, hist)
+    if len(itens) < 3:
+        print(f"[carrossel] só achei {len(itens)} produto(s) bons para '{tipo}': fica pra próxima rodada")
+        return False
+    try:
+        numeros = [vitrine.registrar(o) for o in itens]
+        rels = [f"docs/img/carrossel-{numeros[0]}-capa.jpg"]
+        carrossel.capa(tipo, itens).save(RAIZ / rels[0], "JPEG", quality=90)
+        for o, n in zip(itens, numeros):
+            rel = f"docs/img/oferta-{n}.jpg"
+            arte.salvar(o, n, RAIZ / rel)
+            rels.append(rel)
+        rel = f"docs/img/carrossel-{numeros[0]}-fim.jpg"
+        carrossel.final(numeros).save(RAIZ / rel, "JPEG", quality=90)
+        rels.append(rel)
+        for o in itens:
+            hist[o["id"]] = datetime.now(timezone.utc).isoformat()
+        salvar_historico(hist, cfg["dias_sem_repetir"])
+        vitrine.enviar_para_github(f"Carrossel {tipo} (ofertas #{numeros[0]}-#{numeros[-1]})")
+        time.sleep(10)
+        media_id = publicar.instagram_carrossel(carrossel.legenda(tipo, itens, numeros),
+                                                [vitrine.url_publica(r) for r in rels])
+        carrossel.registrar_feito(tipo, numeros, media_id)
+        for n in numeros:
+            vitrine.marcar_instagram(n, media_id)
+        print(f"Instagram: carrossel '{tipo}' publicado com as ofertas {numeros}")
+        return True
+    except Exception:
+        print("[erro] carrossel falhou")
+        traceback.print_exc()
+        return False
+
+
 def main() -> None:
     cfg = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
     try:
-        postar_ofertas(cfg)
+        if os.environ.get("ACAO") != "carrossel":
+            postar_ofertas(cfg)
     finally:
-        postar_instagram(cfg)
+        if not postar_carrossel(cfg) and os.environ.get("ACAO") != "carrossel":
+            postar_instagram(cfg)
 
 
 if __name__ == "__main__":

@@ -48,3 +48,40 @@ def instagram(legenda: str, image_url: str) -> str:
             raise RuntimeError(f"Instagram (publicar): {r.text}")
         return r.json()["id"]
     raise RuntimeError("Instagram (criar): " + " | ".join(erros))
+
+
+def instagram_carrossel(legenda: str, image_urls: list[str]) -> str:
+    """Publica um carrossel (2 a 10 imagens). Retorna o id do post."""
+    ig_id = os.environ["IG_USER_ID"].strip()
+    token = os.environ["IG_TOKEN"].strip()
+    base = "https://graph.facebook.com/v22.0"
+
+    def esperar(cid):
+        for _ in range(15):
+            st = requests.get(f"{base}/{cid}", params={"fields": "status_code", "access_token": token}, timeout=30)
+            code = st.json().get("status_code") if st.ok else None
+            if code == "FINISHED":
+                return
+            if code == "ERROR":
+                raise RuntimeError(f"Instagram recusou uma imagem: {st.text}")
+            time.sleep(4)
+
+    filhos = []
+    for url in image_urls:
+        r = requests.post(f"{base}/{ig_id}/media", data={"image_url": url, "is_carousel_item": "true",
+                                                         "access_token": token}, timeout=60)
+        if not r.ok:
+            raise RuntimeError(f"Instagram (item do carrossel): {r.text}")
+        filhos.append(r.json()["id"])
+    for cid in filhos:
+        esperar(cid)
+    r = requests.post(f"{base}/{ig_id}/media", data={"media_type": "CAROUSEL", "children": ",".join(filhos),
+                                                     "caption": legenda, "access_token": token}, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"Instagram (carrossel): {r.text}")
+    cid = r.json()["id"]
+    esperar(cid)
+    r = requests.post(f"{base}/{ig_id}/media_publish", data={"creation_id": cid, "access_token": token}, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"Instagram (publicar carrossel): {r.text}")
+    return r.json()["id"]

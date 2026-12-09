@@ -5,7 +5,13 @@ on:
     # De hora em hora, das 8h às 22h (Brasília = UTC-3)
     - cron: "7 11-23 * * *"
     - cron: "7 0-1 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: "O que fazer"
+        type: choice
+        options: [normal, carrossel]
+        default: normal
 
 permissions:
   contents: write
@@ -31,6 +37,7 @@ jobs:
           TELEGRAM_CANAL: ${{ secrets.TELEGRAM_CANAL }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          ACAO: ${{ inputs.acao }}
         run: python main.py
       - name: Salvar histórico
         run: |

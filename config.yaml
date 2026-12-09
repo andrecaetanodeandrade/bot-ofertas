@@ -83,3 +83,13 @@ instagram:
   intervalo_minutos: 150  # tempo mínimo entre um post e outro
   hora_inicio: 9
   hora_fim: 21
+
+# ---------------- CARROSSEL DIÁRIO (Instagram) ----------------
+# 1 por dia, à noite, alternando "Achados até R$ 50" e "Em alta" (tendências)
+carrossel:
+  ativo: true
+  hora_inicio: 19
+  hora_fim: 21
+  itens: 5
+  preco_max: 50
+  desconto_minimo: 20

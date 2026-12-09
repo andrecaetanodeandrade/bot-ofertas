@@ -230,6 +230,21 @@ def postar_fixados() -> None:
     print("Fixado 2:", publicar.instagram(leg2, vitrine.url_publica(base + "fixado2-telegram.jpg")))
 
 
+def postar_busca() -> None:
+    """Publica o post fixo 'Busca de ofertas' e guarda o id para o robô de comentários."""
+    import busca_post
+    nomes = busca_post.salvar(RAIZ / "docs/img/fixos")
+    vitrine.enviar_para_github("Arte do post de busca")
+    time.sleep(10)
+    mid = publicar.instagram_carrossel(busca_post.LEGENDA,
+                                       [vitrine.url_publica("docs/img/fixos/" + n) for n in nomes])
+    dados = vitrine.carregar()
+    dados["busca_post_id"] = mid
+    vitrine.salvar(dados)
+    vitrine.enviar_para_github("Post de busca publicado")
+    print("Post de busca publicado:", mid)
+
+
 def repo_publico() -> bool:
     try:
         import requests
@@ -295,6 +310,9 @@ def main() -> None:
     cfg_global.update(cfg)
     if os.environ.get("ACAO") == "fixados":
         postar_fixados()
+        return
+    if os.environ.get("ACAO") == "busca":
+        postar_busca()
         return
     try:
         if os.environ.get("ACAO") != "carrossel":

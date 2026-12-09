@@ -1,0 +1,250 @@
+/**
+ * Compra Inteligente — robô instantâneo do Instagram (Cloudflare Worker, plano grátis)
+ *
+ * 1) "Comente QUERO": responde o comentário e manda o link da oferta no direct.
+ * 2) Busca de ofertas: no post de busca, a pessoa comenta o que procura
+ *    (ex.: "mixer walita 800w") e recebe no direct as melhores ofertas da Shopee
+ *    com o link de afiliado.
+ *
+ * Recebe os comentários na hora pelo webhook da Meta e, por segurança,
+ * confere os posts recentes a cada 10 minutos (Cron Trigger).
+ *
+ * Segredos (Settings → Variables and Secrets): IG_TOKEN, IG_USER_ID,
+ *   SHOPEE_APP_ID, SHOPEE_SECRET, VERIFY_TOKEN
+ * KV namespace ligado como: RESP
+ */
+
+const GRAPH = "https://graph.facebook.com/v22.0";
+const SHOPEE = "https://open-api.affiliate.shopee.com.br/graphql";
+const DADOS = "https://raw.githubusercontent.com/andrecaetanodeandrade/bot-ofertas/main/docs/ofertas.json";
+const VITRINE = "https://andrecaetanodeandrade.github.io/bot-ofertas/";
+const QUERO = /\b(quero|link|manda|valor|pre[çc]o)\b/i;
+const FIM_NATAL = "2026-12-20";
+const emAndamento = new Set();
+
+export default {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    // Verificação do webhook pela Meta
+    if (req.method === "GET") {
+      if (url.searchParams.get("hub.verify_token") === env.VERIFY_TOKEN) {
+        return new Response(url.searchParams.get("hub.challenge") || "", { status: 200 });
+      }
+      return new Response("Compra Inteligente: robô no ar ✅", { status: 200 });
+    }
+    if (req.method === "POST") {
+      let corpo = {};
+      try { corpo = await req.json(); } catch (_) { /* ignora */ }
+      ctx.waitUntil(processarWebhook(corpo, env).catch(e => console.log("erro webhook", e.message)));
+      return new Response("ok", { status: 200 });
+    }
+    return new Response("método não suportado", { status: 405 });
+  },
+
+  async scheduled(_evt, env, ctx) {
+    ctx.waitUntil(varrerPostsRecentes(env).catch(e => console.log("erro varredura", e.message)));
+  },
+};
+
+// ---------------------------------------------------------------- entrada
+async function processarWebhook(corpo, env) {
+  const dados = await carregarDados();
+  for (const entry of corpo.entry || []) {
+    for (const ch of entry.changes || []) {
+      if (ch.field !== "comments" || !ch.value) continue;
+      const v = ch.value;
+      if (v.from && String(v.from.id) === String(env.IG_USER_ID)) continue; // comentário nosso
+      await tratarComentario({ id: v.id, text: v.text || "", mediaId: v.media && v.media.id }, env, dados);
+    }
+  }
+}
+
+async function varrerPostsRecentes(env) {
+  const dados = await carregarDados();
+  const posts = (await api(env, "GET", `${env.IG_USER_ID}/media`, { fields: "id,timestamp", limit: 6 })).data || [];
+  const ids = new Set(posts.map(p => p.id));
+  if (dados.busca_post_id) ids.add(dados.busca_post_id);
+  for (const mediaId of ids) {
+    let comentarios = [];
+    try {
+      comentarios = (await api(env, "GET", `${mediaId}/comments`, { fields: "id,text,from", limit: 30 })).data || [];
+    } catch (e) { console.log("comentários", mediaId, e.message); continue; }
+    for (const c of comentarios) {
+      if (c.from && String(c.from.id) === String(env.IG_USER_ID)) continue;
+      await tratarComentario({ id: c.id, text: c.text || "", mediaId }, env, dados);
+    }
+  }
+}
+
+// ---------------------------------------------------------------- lógica
+async function tratarComentario(c, env, dados) {
+  if (!c.id || (await env.RESP.get(c.id)) || emAndamento.has(c.id)) return;   // já respondido
+  emAndamento.add(c.id);
+  const ehBusca = dados.busca_post_id && c.mediaId === dados.busca_post_id;
+  let direct, publico;
+
+  if (ehBusca) {
+    const termo = limparBusca(c.text);
+    if (termo.length >= 3) {
+      const achados = await buscarShopee(termo, env);
+      direct = textoBusca(termo, achados);
+      publico = achados.length ? "Te mandei as melhores ofertas no direct! 📩"
+                               : "Não achei promoção boa pra isso agora 😕 Tenta com outras palavras?";
+    } else {
+      direct = `Oi! 😊 Me diz o produto que você procura com um pouco mais de detalhe (ex.: "mixer walita 800w") que eu busco as melhores ofertas pra você.`;
+      publico = "Me conta o produto com mais detalhes que eu busco pra você 😉";
+    }
+  } else if (QUERO.test(c.text)) {
+    const ofertas = (dados.ofertas || []).filter(o => o.ig_id === c.mediaId);
+    direct = textoQuero(ofertas);
+    publico = "Te mandei o link no direct! 📩";
+  } else {
+    emAndamento.delete(c.id);
+    return; // comentário comum: não responde
+  }
+
+  // marca antes de enviar, para nunca responder duas vezes
+  await env.RESP.put(c.id, "1", { expirationTtl: 60 * 60 * 24 * 10 });
+  emAndamento.delete(c.id);
+  let enviou = false;
+  try {
+    await api(env, "POST", `${env.IG_USER_ID}/messages`, null,
+      { recipient: { comment_id: c.id }, message: { text: direct.slice(0, 990) } });
+    enviou = true;
+  } catch (e) { console.log("direct falhou", e.message); }
+  try {
+    await api(env, "POST", `${c.id}/replies`, { message: enviou ? publico : `Tá no link da bio! ${VITRINE}` });
+  } catch (e) { console.log("resposta pública falhou", e.message); }
+}
+
+function limparBusca(t) {
+  return t.replace(/@\w[\w.]*/g, " ")
+          .replace(/[^\p{L}\p{N}\s\-+.,"]/gu, " ")
+          .replace(/\b(eu\s+)?quero\b|\bprocuro\b|\bbusca(r)?\b|\bpor favor\b|\bpfv?\b|\b(me\s+)?manda\b|\blink\b|\bvalor\b|\bpre[çc]o\b|\btem\b|\balgu[eé]m\b/gi, " ")
+          .replace(/^\s*((o|a|os|as|um|uma|do|da|dos|das|de|pra|para|olha|isso|esse|essa)\s+)+/i, " ")
+          .replace(/\s+/g, " ").trim().slice(0, 80);
+}
+
+function curto(t, n = 70) {
+  t = (t || "").trim();
+  if (t.length <= n) return t;
+  return t.slice(0, n).replace(/\s+\S*$/, "").replace(/[\s|\-·,]+$/, "") + "…";
+}
+
+function brl(v) {
+  return Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+function agoraBR() {
+  return new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+}
+
+function textoQuero(ofertas) {
+  if (!ofertas.length) {
+    return `Oi! 😊 Todas as nossas ofertas estão aqui, numeradas: ${VITRINE}\nLinks de afiliado. Preço e estoque podem mudar.`;
+  }
+  const l = ["Oi! 😊 Aqui está o link que você pediu:"];
+  for (const o of ofertas.slice(0, 5)) l.push(`\n#${o.numero} · ${curto(o.titulo)}\n${o.link}`);
+  l.push(`\n${ofertas.length === 1 ? "Link" : "Links"} de afiliado. Preço e estoque podem mudar.`);
+  return l.join("\n");
+}
+
+function textoBusca(termo, achados) {
+  if (!achados.length) {
+    return `Busquei "${termo}" na Shopee e não encontrei nenhuma promoção boa agora 😕\n` +
+           `Tente com outras palavras (marca + tipo de produto) ou veja as ofertas do dia: ${VITRINE}`;
+  }
+  const l = [`🔎 Busquei "${termo}" na Shopee. As melhores ofertas agora:`];
+  achados.forEach((o, i) => {
+    const desc = o.desconto ? ` (-${o.desconto}%)` : "";
+    const nota = o.nota ? ` · ⭐ ${o.nota.toFixed(1).replace(".", ",")}` : "";
+    l.push(`\n${i + 1}) ${curto(o.titulo, 65)}\n${brl(o.preco)}${desc}${nota}\n${o.link}`);
+  });
+  l.push(`\nPreços de ${agoraBR()}: confira na loja antes de comprar.`);
+  if (new Date().toISOString().slice(0, 10) <= FIM_NATAL) l.push("📦 Confira o prazo de entrega pro seu CEP.");
+  l.push("Links de afiliado.");
+  return l.join("\n");
+}
+
+// ---------------------------------------------------------------- Shopee
+async function sha256hex(txt) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function shopee(env, query) {
+  const corpo = JSON.stringify({ query });
+  const ts = Math.floor(Date.now() / 1000).toString();
+  const appId = env.SHOPEE_APP_ID.trim();
+  const sig = await sha256hex(appId + ts + corpo + env.SHOPEE_SECRET.trim());
+  const r = await fetch(SHOPEE, {
+    method: "POST",
+    headers: { "Content-Type": "application/json",
+               Authorization: `SHA256 Credential=${appId}, Timestamp=${ts}, Signature=${sig}` },
+    body: corpo,
+  });
+  const j = await r.json();
+  if (j.errors) throw new Error(JSON.stringify(j.errors).slice(0, 200));
+  return j.data;
+}
+
+async function buscarShopee(termo, env) {
+  const kw = JSON.stringify(termo);
+  const campos = "itemId productName priceMin priceDiscountRate ratingStar sales offerLink";
+  const consultas = [
+    `{ productOfferV2(keyword: ${kw}, page: 1, limit: 40) { nodes { ${campos} } } }`,
+    `{ productOfferV2(keyword: ${kw}, limit: 20) { nodes { itemId productName priceMin offerLink } } }`,
+  ];
+  let nodes = [];
+  for (const q of consultas) {
+    try { nodes = (await shopee(env, q)).productOfferV2.nodes || []; break; }
+    catch (e) { console.log("shopee", e.message); }
+  }
+  return escolherMelhores(termo, nodes);
+}
+
+function normalizar(t) {
+  return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+
+/** Escolhe até 3 ofertas: relevantes para o que a pessoa pediu, bem avaliadas e com desconto. */
+export function escolherMelhores(termo, nodes) {
+  const palavras = normalizar(termo).split(/\s+/).filter(p => p.length > 1);
+  const pontuadas = nodes.map(n => {
+    const nome = normalizar(n.productName);
+    const casam = palavras.filter(p => nome.includes(p)).length;
+    const rel = palavras.length ? casam / palavras.length : 0;
+    const nota = Number(n.ratingStar || 0), vendas = Number(n.sales || 0);
+    const desconto = Math.round(Number(n.priceDiscountRate || 0));
+    const score = rel * 10 + desconto / 15 + Math.log10(vendas + 1) + (nota >= 4.7 ? 1 : 0);
+    return { titulo: n.productName, preco: Number(n.priceMin), desconto, nota, vendas, link: n.offerLink, rel, score };
+  });
+  return pontuadas
+    .filter(o => o.link && o.preco > 0 && o.rel >= 0.5 && (o.nota === 0 || o.nota >= 4.3))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
+}
+
+// ---------------------------------------------------------------- utilidades
+async function carregarDados() {
+  try {
+    const r = await fetch(`${DADOS}?t=${Date.now()}`, { cf: { cacheTtl: 30 } });
+    return await r.json();
+  } catch (_) { return { ofertas: [] }; }
+}
+
+async function api(env, metodo, caminho, params, json) {
+  const u = new URL(`${GRAPH}/${caminho}`);
+  for (const [k, v] of Object.entries(params || {})) u.searchParams.set(k, v);
+  u.searchParams.set("access_token", env.IG_TOKEN.trim());
+  const r = await fetch(u, metodo === "GET" ? {} : {
+    method: "POST",
+    headers: json ? { "Content-Type": "application/json" } : {},
+    body: json ? JSON.stringify(json) : undefined,
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error(`${caminho}: ${JSON.stringify(j).slice(0, 300)}`);
+  return j;
+}
+
+export const _teste = { limparBusca, textoBusca, textoQuero, tratarComentario };

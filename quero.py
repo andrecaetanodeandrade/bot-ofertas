@@ -88,7 +88,10 @@ def main() -> None:
     limite = datetime.now(timezone.utc) - timedelta(days=7)
 
     posts = api("GET", f"{ig}/media", params={"fields": "id,timestamp", "limit": 30}).get("data", [])
+    busca_id = vitrine.carregar().get("busca_post_id")
     for p in posts:
+        if p["id"] == busca_id:
+            continue  # o post de busca é atendido pelo robô da Cloudflare
         if datetime.fromisoformat(p["timestamp"].replace("+0000", "+00:00")) < limite:
             continue
         try:

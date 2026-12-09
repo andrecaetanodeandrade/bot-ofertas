@@ -10,7 +10,7 @@ on:
       acao:
         description: "O que fazer"
         type: choice
-        options: [normal, carrossel, fixados]
+        options: [normal, carrossel, fixados, busca]
         default: normal
 
 permissions:

@@ -10,7 +10,7 @@ on:
       acao:
         description: "O que fazer"
         type: choice
-        options: [normal, carrossel, fixados, busca]
+        options: [normal, carrossel, reel, fixados, busca]
         default: normal
 
 permissions:
@@ -29,6 +29,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Rodar bot
         env:
           SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}

@@ -89,12 +89,12 @@ instagram:
   hora_fim: 22
 
 # ---------------- CARROSSEL DIÁRIO (Instagram) ----------------
-# 1 por dia, à noite, alternando "Achados até R$ 50" e "Em alta" (tendências)
+# 1 por dia, no almoço, alternando "Achados até R$ 50" e "Em alta" (tendências)
 carrossel:
   ativo: true
   mostrar_preco: false    # feed sem preço: o preço atualizado fica no link
-  hora_inicio: 19
-  hora_fim: 21
+  hora_inicio: 12         # almoço (o Reel fica com o horário nobre, 19h)
+  hora_fim: 14
   itens: 5
   preco_max: 50
   desconto_minimo: 20
@@ -139,3 +139,11 @@ natal:
     - kit churrasco
     - bobbie goods
     - caneta puff
+
+# ---------------- REEL DIÁRIO (Instagram) ----------------
+# Vídeo de ~20s com 5 achados, sem preço (fica no perfil), trilha própria.
+reels:
+  ativo: true
+  hora_inicio: 19
+  hora_fim: 21
+  itens: 5

@@ -105,3 +105,32 @@ def instagram_story(image_url: str) -> str:
     if not r.ok:
         raise RuntimeError(f"Instagram (publicar story): {r.text}")
     return r.json()["id"]
+
+
+def instagram_reel(legenda: str, video_url: str, capa_url: str | None = None) -> str:
+    """Publica um Reel (também aparece no feed). Retorna o id do post."""
+    ig_id = os.environ["IG_USER_ID"].strip()
+    token = os.environ["IG_TOKEN"].strip()
+    base = "https://graph.facebook.com/v22.0"
+    dados = {"media_type": "REELS", "video_url": video_url, "caption": legenda,
+             "share_to_feed": "true", "access_token": token}
+    if capa_url:
+        dados["cover_url"] = capa_url
+    r = requests.post(f"{base}/{ig_id}/media", data=dados, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"Instagram (reel): {r.text}")
+    cid = r.json()["id"]
+    for _ in range(40):  # vídeo demora a processar (até ~6 min)
+        st = requests.get(f"{base}/{cid}", params={"fields": "status_code,status", "access_token": token}, timeout=30)
+        info = st.json() if st.ok else {}
+        if info.get("status_code") == "FINISHED":
+            break
+        if info.get("status_code") == "ERROR":
+            raise RuntimeError(f"Instagram recusou o vídeo: {info}")
+        time.sleep(10)
+    else:
+        raise RuntimeError("Instagram demorou demais para processar o Reel")
+    r = requests.post(f"{base}/{ig_id}/media_publish", data={"creation_id": cid, "access_token": token}, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"Instagram (publicar reel): {r.text}")
+    return r.json()["id"]

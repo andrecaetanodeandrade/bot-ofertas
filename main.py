@@ -21,6 +21,7 @@ import yaml
 
 import arte
 import carrossel
+import reels
 import mercadolivre
 import natal
 import publicar
@@ -305,6 +306,65 @@ def postar_carrossel(cfg: dict) -> bool:
 cfg_global: dict = {}
 
 
+def postar_reel(cfg: dict) -> bool:
+    """Publica o Reel do dia, se for a hora. Retorna True se publicou."""
+    cr = cfg.get("reels", {})
+    forcar = os.environ.get("ACAO") == "reel"
+    if not cr.get("ativo") or TESTE or not cfg.get("instagram", {}).get("ativo"):
+        return False
+    hoje = vitrine.agora().date().isoformat()
+    hora = vitrine.agora().hour
+    feito = vitrine.carregar().get("reels", {}).get(hoje)
+    if not forcar and (feito or not (cr.get("hora_inicio", 19) <= hora <= cr.get("hora_fim", 21))):
+        return False
+    if not repo_publico():
+        return False
+    tipo = "natal" if natal.ativo(cfg) else carrossel.tipo_de_hoje(cfg)
+    hist = carregar_historico()
+    itens = carrossel.buscar_itens(tipo, cfg, hist)[: cr.get("itens", 5)]
+    if len(itens) < 3:
+        print(f"[reel] só achei {len(itens)} produto(s) para '{tipo}': fica pra próxima rodada")
+        return False
+    try:
+        numeros = [vitrine.registrar(o) for o in itens]
+        # limpa vídeos antigos (o Instagram já guardou a cópia dele)
+        pasta = RAIZ / "docs" / "reels"
+        pasta.mkdir(parents=True, exist_ok=True)
+        for velho in sorted(pasta.glob("reel-*.mp4"))[:-2]:
+            velho.unlink()
+        rel = f"docs/reels/reel-{numeros[0]}.mp4"
+        selo = natal.selo() if tipo == "natal" else None
+        reels.gerar(itens, numeros, tipo, selo, RAIZ / rel)
+        capa_rel = f"docs/reels/reel-{numeros[0]}-capa.jpg"
+        reels.capa(tipo, selo, len(itens)).save(RAIZ / capa_rel, "JPEG", quality=90)
+        for o in itens:
+            hist[o["id"]] = datetime.now(timezone.utc).isoformat()
+        salvar_historico(hist, cfg["dias_sem_repetir"])
+        vitrine.enviar_para_github(f"Reel {tipo} (ofertas #{numeros[0]}-#{numeros[-1]})")
+        # o vídeo vai pelo GitHub Pages (entrega o arquivo como vídeo); espera o site atualizar
+        import requests
+        url = f"https://andrecaetanodeandrade.github.io/bot-ofertas/reels/reel-{numeros[0]}.mp4"
+        capa_url = f"https://andrecaetanodeandrade.github.io/bot-ofertas/reels/reel-{numeros[0]}-capa.jpg"
+        for _ in range(30):
+            if requests.head(url, timeout=15).status_code == 200:
+                break
+            time.sleep(10)
+        else:
+            raise RuntimeError("o vídeo não ficou disponível no site a tempo")
+        media_id = publicar.instagram_reel(reels.legenda(tipo, itens, numeros), url, capa_url)
+        dados = vitrine.carregar()
+        dados.setdefault("reels", {})[hoje] = {"tipo": tipo, "ofertas": numeros, "ig_id": media_id}
+        vitrine.salvar(dados)
+        for n in numeros:
+            vitrine.marcar_instagram(n, media_id)
+        print(f"Instagram: Reel '{tipo}' publicado com as ofertas {numeros}")
+        return True
+    except Exception:
+        print("[erro] Reel falhou")
+        traceback.print_exc()
+        return False
+
+
 def main() -> None:
     cfg = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
     cfg_global.update(cfg)
@@ -315,10 +375,16 @@ def main() -> None:
         postar_busca()
         return
     try:
-        if os.environ.get("ACAO") != "carrossel":
+        if os.environ.get("ACAO") not in ("carrossel", "reel"):
             postar_ofertas(cfg)
     finally:
-        if not postar_carrossel(cfg) and os.environ.get("ACAO") != "carrossel":
+        acao = os.environ.get("ACAO")
+        fez = False
+        if acao in (None, "", "normal", "carrossel"):
+            fez = postar_carrossel(cfg)
+        if acao in (None, "", "normal", "reel"):
+            fez = postar_reel(cfg) or fez
+        if not fez and acao in (None, "", "normal"):
             postar_instagram(cfg)
 
 

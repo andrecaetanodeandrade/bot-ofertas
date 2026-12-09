@@ -96,8 +96,7 @@ carrossel:
   desconto_minimo: 20
 
 # ---------------- "COMENTE QUERO" (Instagram) ----------------
-# Responde quem comenta QUERO. Com direct_liberado: true (depois da análise da Meta),
-# também manda o link no direct.
+# Responde quem comenta QUERO em público e manda o link no direct (testado e funcionando).
 quero:
   ativo: true
   direct_liberado: true

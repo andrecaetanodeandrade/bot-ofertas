@@ -51,14 +51,19 @@ def ofertas_do_post(media_id: str) -> list[dict]:
     return [o for o in dados["ofertas"] if o.get("ig_id") == media_id]
 
 
+def _curto(t: str, n: int = 70) -> str:
+    t = t.strip()
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(" |-·,") + "…"
+
+
 def texto_direct(ofertas: list[dict]) -> str:
     if not ofertas:
         return (f"Oi! 😊 Todas as nossas ofertas estão aqui, numeradas: {VITRINE_URL}\n"
                 "Links de afiliado. Preço e estoque podem mudar.")
     linhas = ["Oi! 😊 Aqui está o link que você pediu:"]
     for o in ofertas[:5]:
-        linhas.append(f"\n#{o['numero']} · {o['titulo'][:60]}\n{o['link']}")
-    linhas.append("\nLinks de afiliado. Preço e estoque podem mudar.")
+        linhas.append(f"\n#{o['numero']} · {_curto(o['titulo'])}\n{o['link']}")
+    linhas.append("\n" + ("Link de afiliado." if len(ofertas) == 1 else "Links de afiliado.") + " Preço e estoque podem mudar.")
     return "\n".join(linhas)
 
 

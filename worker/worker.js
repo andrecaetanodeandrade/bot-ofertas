@@ -34,10 +34,9 @@ export default {
         tam_app_id: (env.SHOPEE_APP_ID || "").trim().length, tam_secret: (env.SHOPEE_SECRET || "").trim().length } , tentativas: [] };
       for (const t of info.variacoes) {
         try {
-          const d = await shopeeUmaVez(env, `{ productOfferV2(keyword: ${JSON.stringify(t)}, page: 1, limit: 40) { nodes { itemId productName ratingStar priceDiscountRate } } }`);
-          const nodes = d.productOfferV2.nodes || [];
-          info.tentativas.push({ t, resultados: nodes.length, escolhidos: escolherMelhores(termo, nodes.map(n => ({ ...n, priceMin: "1", offerLink: "x" }))).length });
-        } catch (e) { info.tentativas.push({ t, erro: String(e.message).slice(0, 200) }); }
+          const r = await consultar(env, t);
+          info.tentativas.push({ t, formato: r.formato, resultados: r.nodes.length, escolhidos: escolherMelhores(termo, r.nodes).length });
+        } catch (e) { info.tentativas.push({ t, erro: String(e.message).slice(0, 400) }); }
       }
       return new Response(JSON.stringify(info, null, 1), { headers: { "Content-Type": "application/json; charset=utf-8" } });
     }
@@ -198,17 +197,17 @@ async function sha256hex(txt) {
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function shopee(env, query) {
+async function shopee(env, query, variables) {
   let ultimoErro;
-  for (let i = 0; i < 3; i++) {          // a Shopee às vezes devolve "System Error" momentâneo
-    try { return await shopeeUmaVez(env, query); }
+  for (let i = 0; i < 2; i++) {          // a Shopee às vezes devolve "System Error" momentâneo
+    try { return await shopeeUmaVez(env, query, variables); }
     catch (e) { ultimoErro = e; await new Promise(r => setTimeout(r, 400)); }
   }
   throw ultimoErro;
 }
 
-async function shopeeUmaVez(env, query) {
-  const corpo = JSON.stringify({ query });
+async function shopeeUmaVez(env, query, variables) {
+  const corpo = JSON.stringify(variables ? { query, variables } : { query });
   const ts = Math.floor(Date.now() / 1000).toString();
   const appId = env.SHOPEE_APP_ID.trim();
   const sig = await sha256hex(appId + ts + corpo + env.SHOPEE_SECRET.trim());
@@ -237,18 +236,32 @@ export function variacoesBusca(termo) {
   return [...new Set(v)];
 }
 
+const CAMPOS = "itemId productName priceMin priceDiscountRate commissionRate ratingStar sales shopName imageUrl offerLink";
+const FORMATOS = [
+  ["A-variaveis-vendas", `query Busca($keyword: String, $page: Int, $limit: Int) { productOfferV2(keyword: $keyword, sortType: 2, page: $page, limit: $limit) { nodes { ${CAMPOS} } } }`, true],
+  ["B-variaveis", `query Busca($keyword: String, $page: Int, $limit: Int) { productOfferV2(keyword: $keyword, page: $page, limit: $limit) { nodes { ${CAMPOS} } } }`, true],
+  ["C-inline", null, false],
+];
+
+async function consultar(env, termo) {
+  const erros = [];
+  for (const [nome, q, usaVars] of FORMATOS) {
+    try {
+      const query = q || `{ productOfferV2(keyword: ${JSON.stringify(termo)}, limit: 20) { nodes { itemId productName priceMin offerLink } } }`;
+      const d = await shopee(env, query, usaVars ? { keyword: termo, page: 1, limit: 30 } : undefined);
+      return { nodes: d.productOfferV2.nodes || [], formato: nome };
+    } catch (e) { erros.push(`${nome}: ${String(e.message).slice(0, 120)}`); }
+  }
+  throw new Error(erros.join(" | "));
+}
+
 async function buscarShopee(termo, env) {
-  const campos = "itemId productName priceMin priceDiscountRate ratingStar sales offerLink";
   const vistos = new Map();
   let algumaRespondeu = false;
   for (const t of variacoesBusca(termo)) {
-    const kw = JSON.stringify(t);
     let nodes = [];
-    for (const q of [`{ productOfferV2(keyword: ${kw}, page: 1, limit: 40) { nodes { ${campos} } } }`,
-                     `{ productOfferV2(keyword: ${kw}, limit: 20) { nodes { itemId productName priceMin offerLink } } }`]) {
-      try { nodes = (await shopee(env, q)).productOfferV2.nodes || []; algumaRespondeu = true; break; }
-      catch (e) { console.log("shopee", t, e.message); }
-    }
+    try { nodes = (await consultar(env, t)).nodes; algumaRespondeu = true; }
+    catch (e) { console.log("shopee", t, e.message); }
     for (const n of nodes) if (!vistos.has(n.itemId)) vistos.set(n.itemId, n);
     if (escolherMelhores(termo, [...vistos.values()]).length >= 3) break;
   }

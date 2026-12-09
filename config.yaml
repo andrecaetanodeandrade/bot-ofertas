@@ -100,4 +100,4 @@ carrossel:
 # também manda o link no direct.
 quero:
   ativo: true
-  direct_liberado: false
+  direct_liberado: true

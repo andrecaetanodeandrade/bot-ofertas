@@ -111,6 +111,10 @@ def postar_ofertas(cfg: dict) -> None:
     if cfg["mercadolivre"]["ativo"]:
         fila = [o for o in mercadolivre.ler_fila() if o["id"] not in hist]
         n_ml = min(cfg["mercadolivre"]["por_rodada"], qtd)
+        # Rodada de 1 oferta: alterna as lojas (se a última foi ML e a Shopee tem oferta, vez da Shopee)
+        ultimas = vitrine.carregar()["ofertas"][-1:]
+        if qtd == 1 and escolhidas and ultimas and ultimas[0]["loja"] == "Mercado Livre":
+            n_ml = 0
         ml_publicadas = fila[:n_ml]
         if ml_publicadas:
             # ML entra no lugar de uma oferta da Shopee, sem passar da meta da hora

@@ -75,6 +75,14 @@ def postar_ofertas(cfg: dict) -> None:
     qtd = random.choices(opcoes, weights=pesos)[0]
     if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
         qtd = max(qtd, 1)  # rodada manual (botão Run workflow) sempre posta
+    # Recupera atraso: se o dia está abaixo do ritmo esperado (rodadas puladas), posta mais agora
+    hora = vitrine.agora().hour
+    if 8 <= hora <= 22:
+        esperado = cfg.get("limite_diario", 16) * (hora - 7) / 15
+        deficit = int(esperado - posts_hoje())
+        if deficit >= 2:
+            qtd = max(qtd, min(3, deficit))
+            print(f"Atrasado em {deficit} oferta(s): recuperando com {qtd} nesta rodada")
     restante = cfg.get("limite_diario", 99) - posts_hoje()
     qtd = max(0, min(qtd, restante))
     print(f"Meta desta rodada: {qtd} oferta(s) | já postadas hoje: {posts_hoje()}")

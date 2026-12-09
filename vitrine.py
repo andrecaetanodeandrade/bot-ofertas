@@ -74,7 +74,13 @@ def escolher_para_instagram(cfg_ig: dict, manual: bool = False):
         return None
     if postadas and not manual:
         ultima = max(datetime.fromisoformat(o["ig_em"]) for o in postadas if o.get("ig_em"))
-        if agora() - ultima < timedelta(minutes=cfg_ig.get("intervalo_minutos", 150)):
+        intervalo = cfg_ig.get("intervalo_minutos", 90)
+        # atrasado em relação ao ritmo do dia? encurta o intervalo para recuperar
+        ini, fim = cfg_ig.get("hora_inicio", 9), cfg_ig.get("hora_fim", 22)
+        esperado = cfg_ig.get("max_por_dia", 8) * (hora - ini + 1) / max(1, fim - ini + 1)
+        if len(postadas) < esperado - 1:
+            intervalo = min(intervalo, 40)
+        if agora() - ultima < timedelta(minutes=intervalo):
             return None
     candidatas = [o for o in do_dia if not o.get("instagram") and o.get("imagem")]
     if not candidatas:

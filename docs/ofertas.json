@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 18,
+ "ultimo_numero": 19,
  "ofertas": [
   {
    "numero": 1,
@@ -291,9 +291,24 @@
    "link": "https://s.shopee.com.br/2BH5XccSbE",
    "instagram": false,
    "natal": true
+  },
+  {
+   "numero": 19,
+   "data": "2026-12-09T19:13-03:00",
+   "loja": "Mercado Livre",
+   "titulo": "Mochila Executiva de Viagem para Notebook",
+   "preco": 75.9,
+   "preco_antigo": 159.99,
+   "desconto": 53,
+   "nota": null,
+   "vendas": null,
+   "imagem": null,
+   "link": "https://meli.la/2adHTBC",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "09/12/2026 17:20",
+ "atualizado": "09/12/2026 19:13",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

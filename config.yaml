@@ -78,5 +78,8 @@ telegram:
   ativo: true
 
 instagram:
-  # Deixe false até configurar a conta profissional (ver README)
-  ativo: false
+  ativo: true
+  max_por_dia: 5          # posts no feed por dia (só as melhores ofertas)
+  intervalo_minutos: 150  # tempo mínimo entre um post e outro
+  hora_inicio: 9
+  hora_fim: 21

@@ -17,6 +17,10 @@ def _brl(v) -> str:
     return f"R$ {v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
+def _nota(v) -> str:
+    return f"{v:.1f}".replace(".", ",")
+
+
 def _linhas_preco(o: dict) -> list[str]:
     linhas = []
     if o.get("preco_antigo"):
@@ -30,15 +34,21 @@ def telegram(o: dict, nome_canal: str) -> str:
     t = [f"<b>{random.choice(CHAMADAS)}</b>", "", html.escape(o["titulo"][:150]), ""]
     t += [html.escape(l) for l in _linhas_preco(o)]
     if o.get("nota"):
-        t.append(f"⭐ {o['nota']:.1f}  ·  {o.get('vendas', 0)}+ vendidos")
+        t.append(f"⭐ {_nota(o['nota'])}  ·  {o.get('vendas', 0)}+ vendidos")
     t += ["", f"🛍️ {o['loja']}: {o['link']}", "", f"<i>{AVISO}</i>", f"— {html.escape(nome_canal)}"]
     return "\n".join(t)
 
 
-def instagram(o: dict, nome_canal: str) -> str:
-    # Link em legenda do Instagram não é clicável: mandamos pro Telegram/bio.
-    t = [random.choice(CHAMADAS), "", o["titulo"][:150], ""]
+HASHTAGS = "#achadinhos #achadinhosshopee #achadinhosmercadolivre #promoção #ofertas #ofertasdodia #descontos #compraInteligente"
+
+
+def instagram(o: dict, numero: int) -> str:
+    # Link em legenda do Instagram não é clicável: a vitrine da bio tem todas as ofertas numeradas.
+    t = [f"{random.choice(CHAMADAS)} | OFERTA #{numero}", "", o["titulo"][:180], ""]
     t += _linhas_preco(o)
-    t += ["", "🔗 Link na bio (canal do Telegram com todas as ofertas)", "", AVISO, "",
-          f"#achadinhos #promoção #{o['loja'].replace(' ', '').lower()} #ofertas #publi"]
+    if o.get("nota"):
+        t.append(f"⭐ {_nota(o['nota'])}" + (f"  ·  {o['vendas']}+ vendidos" if o.get("vendas") else ""))
+    t += ["", f"👉 Link na bio: procure a oferta #{numero}",
+          "📲 No Telegram você recebe tudo na hora (link na bio)", "",
+          f"{o['loja']} · {AVISO} Preço e estoque podem mudar.", "", HASHTAGS]
     return "\n".join(t)

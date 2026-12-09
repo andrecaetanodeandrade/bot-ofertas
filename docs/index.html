@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compra Inteligente · Ofertas do Dia</title>
+<meta name="description" content="Achadinhos com desconto de verdade na Shopee e no Mercado Livre, atualizados todos os dias.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --laranja:#FF5A1F; --rosa:#FF2E63; --amarelo:#FFD23F; --azul:#1B1B3A; --creme:#FFF8F0; --cinza:#8A8AA0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Poppins, system-ui, sans-serif; background: var(--creme); color: var(--azul); }
+  header { background: linear-gradient(135deg, var(--laranja), var(--rosa)); color: #fff; padding: 22px 18px 70px; text-align: center; }
+  header img { width: 78px; height: 78px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  header h1 { font-size: 24px; font-weight: 800; margin-top: 8px; letter-spacing: .3px; }
+  header p { font-size: 14px; opacity: .95; }
+  .wrap { max-width: 560px; margin: -50px auto 40px; padding: 0 14px; }
+  .busca { background: #fff; border-radius: 18px; padding: 12px; box-shadow: 0 8px 24px rgba(80,20,30,.12); display: flex; gap: 8px; }
+  .busca input { flex: 1; border: 2px solid #f1e6df; border-radius: 12px; padding: 12px 14px; font: 600 16px Poppins, sans-serif; color: var(--azul); outline: none; }
+  .busca input:focus { border-color: var(--laranja); }
+  .tg { display: block; margin: 12px 0 4px; text-align: center; background: var(--azul); color: var(--amarelo); text-decoration: none; font-weight: 700; padding: 13px; border-radius: 14px; }
+  .info { text-align: center; font-size: 12px; color: var(--cinza); margin: 6px 0 14px; }
+  .card { background: #fff; border-radius: 20px; box-shadow: 0 6px 18px rgba(80,20,30,.08); display: flex; gap: 12px; padding: 12px; margin-bottom: 12px; position: relative; }
+  .card.destaque { outline: 3px solid var(--amarelo); }
+  .foto { width: 112px; height: 112px; flex-shrink: 0; border-radius: 14px; background: #f6f2ef center/contain no-repeat; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #d9cfc8; font-size: 13px; text-align: center; }
+  .corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .topo { display: flex; gap: 6px; align-items: center; font-size: 11px; font-weight: 700; }
+  .num { background: var(--azul); color: var(--amarelo); border-radius: 8px; padding: 2px 8px; }
+  .off { background: var(--amarelo); color: var(--azul); border-radius: 8px; padding: 2px 8px; }
+  .loja { color: var(--cinza); margin-left: auto; }
+  .titulo { font-size: 14px; font-weight: 600; line-height: 1.3; margin: 6px 0 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .de { font-size: 12px; color: var(--cinza); text-decoration: line-through; }
+  .por { font-size: 21px; font-weight: 800; background: linear-gradient(90deg, var(--laranja), var(--rosa)); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.1; }
+  .btn { margin-top: auto; align-self: flex-start; background: linear-gradient(135deg, var(--laranja), var(--rosa)); color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 12px; }
+  .vazio { text-align: center; color: var(--cinza); padding: 30px 0; }
+  footer { text-align: center; font-size: 12px; color: var(--cinza); padding: 0 20px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Compra Inteligente">
+  <h1>Compra Inteligente</h1>
+  <p>Achadinhos com desconto de verdade · todo dia</p>
+</header>
+<div class="wrap">
+  <div class="busca"><input id="q" type="search" inputmode="search" placeholder="Nº da oferta ou produto (ex.: 27)"></div>
+  <a class="tg" href="https://t.me/comprainteligentepromo">📲 Receba as ofertas na hora no Telegram</a>
+  <p class="info" id="info">Carregando ofertas…</p>
+  <div id="lista"></div>
+</div>
+<footer>Links de afiliado. Preços e estoque podem mudar a qualquer momento: confira no site da loja antes de comprar.</footer>
+<script>
+const brl = v => v == null ? "" : v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let ofertas = [];
+
+function card(o, destaque) {
+  const foto = o.imagem ? `style="background-image:url('${esc(o.imagem)}')"` : "";
+  const acao = o.loja === "Shopee" ? "Ver na Shopee" : "Ver no Mercado Livre";
+  return `<div class="card${destaque ? " destaque" : ""}" id="o${o.numero}">
+    <div class="foto" ${foto}>${o.imagem ? "" : esc(o.loja)}</div>
+    <div class="corpo">
+      <div class="topo"><span class="num">#${o.numero}</span>${o.desconto ? `<span class="off">-${o.desconto}%</span>` : ""}<span class="loja">${esc(o.loja)}</span></div>
+      <div class="titulo">${esc(o.titulo)}</div>
+      ${o.preco_antigo ? `<div class="de">${brl(o.preco_antigo)}</div>` : ""}
+      <div class="por">${brl(o.preco)}</div>
+      <a class="btn" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">${acao} →</a>
+    </div></div>`;
+}
+
+function render() {
+  const q = document.getElementById("q").value.trim().replace("#", "").toLowerCase();
+  let itens = ofertas, alvo = null;
+  if (q) {
+    if (/^\d+$/.test(q)) { alvo = +q; itens = ofertas.filter(o => o.numero === alvo); }
+    else itens = ofertas.filter(o => o.titulo.toLowerCase().includes(q));
+  }
+  document.getElementById("lista").innerHTML = itens.length
+    ? itens.map(o => card(o, o.numero === alvo)).join("")
+    : `<p class="vazio">Nenhuma oferta encontrada${q ? " para “" + esc(q) + "”" : ""}.</p>`;
+}
+
+fetch("ofertas.json?v=" + Date.now()).then(r => r.json()).then(d => {
+  ofertas = (d.ofertas || []).slice().reverse();
+  document.getElementById("info").textContent = `${ofertas.length} ofertas · atualizado em ${d.atualizado || "-"}`;
+  const n = new URLSearchParams(location.search).get("oferta") || location.hash.replace("#", "");
+  if (n) document.getElementById("q").value = n;
+  render();
+}).catch(() => { document.getElementById("info").textContent = "Não foi possível carregar as ofertas agora."; });
+document.getElementById("q").addEventListener("input", render);
+</script>
+</body>
+</html>

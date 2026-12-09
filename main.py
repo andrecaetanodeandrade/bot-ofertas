@@ -9,6 +9,7 @@ import json
 import os
 import random
 import sys
+import time
 import traceback
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -18,10 +19,12 @@ from pathlib import Path
 
 import yaml
 
+import arte
 import mercadolivre
 import publicar
 import shopee
 import textos
+import vitrine
 
 RAIZ = Path(__file__).resolve().parent
 HISTORICO = RAIZ / "historico.json"
@@ -57,8 +60,7 @@ def posts_hoje() -> int:
         return sum(1 for l in csv.DictReader(f) if (l.get("data") or "").startswith(hoje))
 
 
-def main() -> None:
-    cfg = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
+def postar_ofertas(cfg: dict) -> None:
     hist = carregar_historico()
     escolhidas: list[dict] = []
 
@@ -120,18 +122,16 @@ def main() -> None:
 
     for o in escolhidas:
         tg = textos.telegram(o, cfg["nome_canal"])
-        ig = textos.instagram(o, cfg["nome_canal"])
         if TESTE:
-            print("=" * 60, "\n[TELEGRAM]\n" + tg, "\n\n[INSTAGRAM]\n" + ig)
+            print("=" * 60, "\n[TELEGRAM]\n" + tg)
             continue
         try:
             if cfg["telegram"]["ativo"]:
                 publicar.telegram(tg, o.get("imagem"))
-            if cfg["instagram"]["ativo"]:
-                publicar.instagram(ig, o.get("imagem"))
             hist[o["id"]] = datetime.now(timezone.utc).isoformat()
             registrar(o)
-            print(f"Publicado: {o['loja']} | {o['titulo'][:60]}")
+            n = vitrine.registrar(o)
+            print(f"Publicado: #{n} {o['loja']} | {o['titulo'][:60]}")
         except Exception:
             print(f"[erro] Falha ao publicar {o['titulo'][:60]}")
             traceback.print_exc()
@@ -139,6 +139,37 @@ def main() -> None:
     if not TESTE:
         salvar_historico(hist, cfg["dias_sem_repetir"])
         mercadolivre.remover_da_fila([o for o in ml_publicadas if o["id"] in hist])
+
+
+def postar_instagram(cfg: dict) -> None:
+    cig = cfg.get("instagram", {})
+    if not cig.get("ativo") or TESTE:
+        return
+    manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    o = vitrine.escolher_para_instagram(cig, manual=manual)
+    if not o:
+        return
+    n = o["numero"]
+    try:
+        rel = f"docs/img/oferta-{n}.jpg"
+        arte.salvar(o, n, RAIZ / rel)
+        vitrine.enviar_para_github(f"Arte da oferta #{n}")
+        url = vitrine.url_publica(rel)
+        time.sleep(10)  # dá tempo do GitHub servir o arquivo
+        media_id = publicar.instagram(textos.instagram(o, n), url)
+        vitrine.marcar_instagram(n, media_id)
+        print(f"Instagram: oferta #{n} publicada ({o['titulo'][:50]})")
+    except Exception:
+        print(f"[erro] Instagram falhou na oferta #{n}")
+        traceback.print_exc()
+
+
+def main() -> None:
+    cfg = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
+    try:
+        postar_ofertas(cfg)
+    finally:
+        postar_instagram(cfg)
 
 
 if __name__ == "__main__":

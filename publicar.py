@@ -22,20 +22,29 @@ def telegram(texto: str, imagem: str | None) -> None:
         raise RuntimeError(f"Telegram: {r.status_code} {r.text}")
 
 
-def instagram(legenda: str, imagem: str | None) -> None:
-    """Posta no feed. Precisa de conta profissional ligada a uma Página do Facebook."""
-    if not imagem:
-        return  # Instagram não aceita post sem imagem
-    ig_id = os.environ["IG_USER_ID"]
-    token = os.environ["IG_TOKEN"]
-    base = "https://graph.facebook.com/v21.0"
-    r = requests.post(f"{base}/{ig_id}/media",
-                      data={"image_url": imagem, "caption": legenda, "access_token": token}, timeout=60)
-    if not r.ok:
-        raise RuntimeError(f"Instagram (criar): {r.text}")
-    criacao = r.json()["id"]
-    time.sleep(5)
-    r = requests.post(f"{base}/{ig_id}/media_publish",
-                      data={"creation_id": criacao, "access_token": token}, timeout=60)
-    if not r.ok:
-        raise RuntimeError(f"Instagram (publicar): {r.text}")
+def instagram(legenda: str, image_url: str) -> str:
+    """Publica uma foto no feed do Instagram. Retorna o id do post."""
+    ig_id = os.environ["IG_USER_ID"].strip()
+    token = os.environ["IG_TOKEN"].strip()
+    erros = []
+    for base in ("https://graph.facebook.com/v22.0", "https://graph.instagram.com/v22.0"):
+        r = requests.post(f"{base}/{ig_id}/media",
+                          data={"image_url": image_url, "caption": legenda, "access_token": token}, timeout=60)
+        if not r.ok:
+            erros.append(f"{base}: {r.text}")
+            continue
+        criacao = r.json()["id"]
+        # espera o Instagram processar a imagem
+        for _ in range(12):
+            st = requests.get(f"{base}/{criacao}", params={"fields": "status_code", "access_token": token}, timeout=30)
+            if st.ok and st.json().get("status_code") == "FINISHED":
+                break
+            if st.ok and st.json().get("status_code") == "ERROR":
+                raise RuntimeError(f"Instagram recusou a imagem: {st.text}")
+            time.sleep(5)
+        r = requests.post(f"{base}/{ig_id}/media_publish",
+                          data={"creation_id": criacao, "access_token": token}, timeout=60)
+        if not r.ok:
+            raise RuntimeError(f"Instagram (publicar): {r.text}")
+        return r.json()["id"]
+    raise RuntimeError("Instagram (criar): " + " | ".join(erros))

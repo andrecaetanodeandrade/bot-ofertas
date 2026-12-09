@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 1,
+ "ultimo_numero": 2,
  "ofertas": [
   {
    "numero": 1,
@@ -14,7 +14,21 @@
    "imagem": null,
    "link": "https://meli.la/25WDT4x",
    "instagram": false
+  },
+  {
+   "numero": 2,
+   "data": "2026-12-08T22:28-03:00",
+   "loja": "Shopee",
+   "titulo": "Do dia para a noite | Bobbie Goods | Livro De colorir Oficial",
+   "preco": 16.49,
+   "preco_antigo": 32.98,
+   "desconto": 50,
+   "nota": 4.9,
+   "vendas": 1255,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-81zve-mmlsgh8wnfup13",
+   "link": "https://s.shopee.com.br/5LE6BDtlBL",
+   "instagram": false
   }
  ],
- "atualizado": "08/12/2026 22:25"
+ "atualizado": "08/12/2026 22:28"
 }

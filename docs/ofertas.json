@@ -43,7 +43,9 @@
    "vendas": 3289,
    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lsvdp1mfzd44da",
    "link": "https://s.shopee.com.br/6q2uAQxnGl",
-   "instagram": false
+   "instagram": true,
+   "ig_em": "2026-12-08T22:38-03:00",
+   "ig_id": "18347075977275941"
   },
   {
    "numero": 4,
@@ -57,7 +59,9 @@
    "vendas": 2152,
    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lzox24bojuwxc5",
    "link": "https://s.shopee.com.br/2gDLCmDej4",
-   "instagram": false
+   "instagram": true,
+   "ig_em": "2026-12-08T22:38-03:00",
+   "ig_id": "18347075977275941"
   },
   {
    "numero": 5,
@@ -71,7 +75,9 @@
    "vendas": 2072,
    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lwsogz92un4ic8",
    "link": "https://s.shopee.com.br/3VmSCJAU2J",
-   "instagram": false
+   "instagram": true,
+   "ig_em": "2026-12-08T22:38-03:00",
+   "ig_id": "18347075977275941"
   },
   {
    "numero": 6,
@@ -85,7 +91,9 @@
    "vendas": 5851,
    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m712dqkqe0xc50",
    "link": "https://s.shopee.com.br/8KrhxC9c5s",
-   "instagram": false
+   "instagram": true,
+   "ig_em": "2026-12-08T22:38-03:00",
+   "ig_id": "18347075977275941"
   },
   {
    "numero": 7,
@@ -99,8 +107,23 @@
    "vendas": 7313,
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rffm-m4f5wo6pi7mjaa",
    "link": "https://s.shopee.com.br/9zzvwG3Gi2",
-   "instagram": false
+   "instagram": true,
+   "ig_em": "2026-12-08T22:38-03:00",
+   "ig_id": "18347075977275941"
   }
  ],
- "atualizado": "08/12/2026 22:37"
+ "atualizado": "08/12/2026 22:38",
+ "carrosseis": {
+  "2026-12-08": {
+   "tipo": "ate50",
+   "ofertas": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "ig_id": "18347075977275941"
+  }
+ }
 }

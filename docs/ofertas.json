@@ -172,8 +172,10 @@
    "vendas": 344,
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdvs-ly3l260gjr74e5",
    "link": "https://s.shopee.com.br/907Pg9m6lJ",
-   "instagram": false,
-   "natal": false
+   "instagram": true,
+   "natal": false,
+   "ig_em": "2026-12-09T12:29-03:00",
+   "ig_id": "17927279766222359"
   },
   {
    "numero": 12,
@@ -187,8 +189,10 @@
    "vendas": 2138,
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820ma-mvfqhm987uv480",
    "link": "https://s.shopee.com.br/7AflUnF5OW",
-   "instagram": false,
-   "natal": false
+   "instagram": true,
+   "natal": false,
+   "ig_em": "2026-12-09T12:29-03:00",
+   "ig_id": "17927279766222359"
   },
   {
    "numero": 13,
@@ -202,8 +206,10 @@
    "vendas": 189,
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820l9-mv6hnbpqy0ao48",
    "link": "https://s.shopee.com.br/8KrhxK6Ryc",
-   "instagram": false,
-   "natal": false
+   "instagram": true,
+   "natal": false,
+   "ig_em": "2026-12-09T12:29-03:00",
+   "ig_id": "17927279766222359"
   },
   {
    "numero": 14,
@@ -217,8 +223,10 @@
    "vendas": 3007,
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820m3-mpnvskafmdc004",
    "link": "https://s.shopee.com.br/1LhyY5O2AD",
-   "instagram": false,
-   "natal": false
+   "instagram": true,
+   "natal": false,
+   "ig_em": "2026-12-09T12:29-03:00",
+   "ig_id": "17927279766222359"
   },
   {
    "numero": 15,
@@ -232,11 +240,13 @@
    "vendas": 543,
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820le-ms2qzq9xpfk5d0",
    "link": "https://s.shopee.com.br/9AQpsUBoOV",
-   "instagram": false,
-   "natal": false
+   "instagram": true,
+   "natal": false,
+   "ig_em": "2026-12-09T12:29-03:00",
+   "ig_id": "17927279766222359"
   }
  ],
- "atualizado": "09/12/2026 12:27",
+ "atualizado": "09/12/2026 12:29",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",
@@ -250,5 +260,18 @@
    "ig_id": "18347075977275941"
   }
  },
- "busca_post_id": "17994946530119136"
+ "busca_post_id": "17994946530119136",
+ "reels": {
+  "2026-12-09": {
+   "tipo": "natal",
+   "ofertas": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "ig_id": "17927279766222359"
+  }
+ }
 }

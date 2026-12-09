@@ -93,9 +93,20 @@ def marcar_instagram(numero: int, media_id: str) -> None:
     salvar(dados)
 
 
+def repo_atual() -> str:
+    return os.environ.get("GITHUB_REPOSITORY", "andrecaetanodeandrade/bot-ofertas")
+
+
+def url_site(caminho: str = "") -> str:
+    """Endereço do site (GitHub Pages), calculado a partir do dono/nome do repositório."""
+    dono, nome = repo_atual().split("/")
+    base = f"https://{dono.lower()}.github.io/" if nome.lower() == f"{dono.lower()}.github.io" \
+        else f"https://{dono.lower()}.github.io/{nome}/"
+    return base + caminho
+
+
 def url_publica(caminho_rel: str) -> str:
-    repo = os.environ.get("GITHUB_REPOSITORY", "andrecaetanodeandrade/bot-ofertas")
-    return f"https://raw.githubusercontent.com/{repo}/main/{caminho_rel}"
+    return f"https://raw.githubusercontent.com/{repo_atual()}/main/{caminho_rel}"
 
 
 def enviar_para_github(msg: str) -> None:

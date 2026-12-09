@@ -343,8 +343,8 @@ def postar_reel(cfg: dict) -> bool:
         vitrine.enviar_para_github(f"Reel {tipo} (ofertas #{numeros[0]}-#{numeros[-1]})")
         # o vídeo vai pelo GitHub Pages (entrega o arquivo como vídeo); espera o site atualizar
         import requests
-        url = f"https://andrecaetanodeandrade.github.io/bot-ofertas/reels/reel-{numeros[0]}.mp4"
-        capa_url = f"https://andrecaetanodeandrade.github.io/bot-ofertas/reels/reel-{numeros[0]}-capa.jpg"
+        url = vitrine.url_site(f"reels/reel-{numeros[0]}.mp4")
+        capa_url = vitrine.url_site(f"reels/reel-{numeros[0]}-capa.jpg")
         for _ in range(30):
             if requests.head(url, timeout=15).status_code == 200:
                 break

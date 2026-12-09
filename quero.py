@@ -21,7 +21,7 @@ import vitrine
 RAIZ = Path(__file__).resolve().parent
 RESPONDIDOS = RAIZ / "quero_respondidos.txt"
 BASE = "https://graph.facebook.com/v22.0"
-VITRINE_URL = "https://andrecaetanodeandrade.github.io/bot-ofertas/"
+VITRINE_URL = vitrine.url_site()
 PALAVRAS = re.compile(r"\b(quero|eu quero|quero!+|link|manda|valor|preço|preco)\b", re.I)
 
 

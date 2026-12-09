@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 10,
+ "ultimo_numero": 15,
  "ofertas": [
   {
    "numero": 1,
@@ -159,9 +159,84 @@
    "natal": true,
    "ig_em": "2026-12-09T09:37-03:00",
    "ig_id": "18129893833902976"
+  },
+  {
+   "numero": 11,
+   "data": "2026-12-09T12:27-03:00",
+   "loja": "Shopee",
+   "titulo": "Figure de Bloco de Montar Desenho Animado, Kit de Coleção para Desenvolvimento Infantil - Menina e Menino",
+   "preco": 4.98,
+   "preco_antigo": 124.5,
+   "desconto": 96,
+   "nota": 4.8,
+   "vendas": 344,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdvs-ly3l260gjr74e5",
+   "link": "https://s.shopee.com.br/907Pg9m6lJ",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 12,
+   "data": "2026-12-09T12:27-03:00",
+   "loja": "Shopee",
+   "titulo": "Watersy Garrafa Térmica 17oz/510ml a Vácuo Inox 18/8 Antivazamento Portátil para Café Chá Água",
+   "preco": 22.39,
+   "preco_antigo": 89.56,
+   "desconto": 75,
+   "nota": 4.9,
+   "vendas": 2138,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820ma-mvfqhm987uv480",
+   "link": "https://s.shopee.com.br/7AflUnF5OW",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 13,
+   "data": "2026-12-09T12:27-03:00",
+   "loja": "Shopee",
+   "titulo": "Canetinhas Colorir Bobbie Bob Touch Varias Cores Ponta Dupla Colorir Marcador Marca Texto Livro Livrinho Colorir",
+   "preco": 11.9,
+   "preco_antigo": 28.33,
+   "desconto": 58,
+   "nota": 4.8,
+   "vendas": 189,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820l9-mv6hnbpqy0ao48",
+   "link": "https://s.shopee.com.br/8KrhxK6Ryc",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 14,
+   "data": "2026-12-09T12:27-03:00",
+   "loja": "Shopee",
+   "titulo": "Kit Body Splash Feminino Arabe 60ml Shakan Coroa Amber Sereia Rubi Ametysta Presente Bolsa Ambarados",
+   "preco": 17.9,
+   "preco_antigo": 71.6,
+   "desconto": 75,
+   "nota": 4.6,
+   "vendas": 3007,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820m3-mpnvskafmdc004",
+   "link": "https://s.shopee.com.br/1LhyY5O2AD",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 15,
+   "data": "2026-12-09T12:27-03:00",
+   "loja": "Shopee",
+   "titulo": "Kit 3 Perfumes Masculinos 60ml Shakan Body Splash Intenso Kayrox Madeira Ouro Presente para Homem Namorado Marido",
+   "preco": 17.9,
+   "preco_antigo": 111.87,
+   "desconto": 84,
+   "nota": 4.7,
+   "vendas": 543,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820le-ms2qzq9xpfk5d0",
+   "link": "https://s.shopee.com.br/9AQpsUBoOV",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "09/12/2026 09:37",
+ "atualizado": "09/12/2026 12:27",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

@@ -16,8 +16,10 @@ import vitrine
 from arte import AMARELO, AZUL, BRANCO, W, H, fonte, gradiente
 
 TIPOS = {
-    "ate50": {"titulo": ["5 achadinhos", "até R$ 50"], "selo": "PRA NÃO GASTAR MUITO",
-              "legenda": "5 achadinhos até R$ 50 que valem a pena 💸"},
+    "natal": {"titulo": ["Presentes", "de Natal"], "selo": "NATAL",
+              "legenda": "Presentes de Natal em promoção 🎄🎁"},
+    "ate50": {"titulo": ["5 achadinhos", "baratinhos"], "selo": "PRA NÃO GASTAR MUITO",
+              "legenda": "5 achadinhos baratinhos que valem a pena 💸"},
     "tendencias": {"titulo": ["Em alta", "com desconto"], "selo": "TENDÊNCIAS DA SEMANA",
                    "legenda": "O que está em alta, com desconto de verdade ✨"},
 }
@@ -47,8 +49,12 @@ def capa(tipo: str, itens: list[dict]) -> Image.Image:
     t = TIPOS[tipo]
     img = gradiente(W, H).convert("RGBA")
     d = _cabecalho(img)
+    selo_txt = t["selo"]
+    if tipo == "natal":
+        import natal
+        selo_txt = natal.selo()
     d.rounded_rectangle((W / 2 - 300, 300, W / 2 + 300, 380), 40, fill=AZUL)
-    d.text((W / 2, 340), t["selo"], font=fonte("Bold", 32), fill=AMARELO, anchor="mm")
+    d.text((W / 2, 340), selo_txt, font=fonte("Bold", 32), fill=AMARELO, anchor="mm")
     tit0 = t["titulo"][0].replace("5 ", f"{len(itens)} ")
     d.text((W / 2, 520), tit0, font=fonte("ExtraBold", 110), fill=BRANCO, anchor="mm")
     d.text((W / 2, 650), t["titulo"][1], font=fonte("ExtraBold", 110), fill=AMARELO, anchor="mm")
@@ -89,8 +95,12 @@ def final(numeros: list[int]) -> Image.Image:
     return img.convert("RGB")
 
 
-def tipo_de_hoje() -> str:
-    return "ate50" if vitrine.agora().toordinal() % 2 == 0 else "tendencias"
+def tipo_de_hoje(cfg: dict) -> str:
+    import natal
+    par = vitrine.agora().toordinal() % 2 == 0
+    if natal.ativo(cfg):
+        return "natal" if par else "tendencias"
+    return "ate50" if par else "tendencias"
 
 
 def ja_feito_hoje() -> bool:
@@ -101,7 +111,13 @@ def ja_feito_hoje() -> bool:
 def buscar_itens(tipo: str, cfg: dict, hist: dict) -> list[dict]:
     sc, cc = cfg["shopee"], cfg.get("carrossel", {})
     n = cc.get("itens", 5)
-    termos = list(sc.get("tendencias", [])) if tipo == "tendencias" else random.sample(sc["palavras_chave"], min(8, len(sc["palavras_chave"])))
+    if tipo == "tendencias":
+        termos = list(sc.get("tendencias", []))
+    elif tipo == "natal":
+        pal = cfg["natal"]["palavras"]
+        termos = random.sample(pal, min(8, len(pal)))
+    else:
+        termos = random.sample(sc["palavras_chave"], min(8, len(sc["palavras_chave"])))
     filtros = dict(sc, desconto_minimo=cc.get("desconto_minimo", 20))
     por_termo = []
     for p in termos:
@@ -130,17 +146,22 @@ def buscar_itens(tipo: str, cfg: dict, hist: dict) -> list[dict]:
     return itens
 
 
-def legenda(tipo: str, itens: list[dict], numeros: list[int]) -> str:
+def legenda(tipo: str, itens: list[dict], numeros: list[int], mostrar_preco: bool = False) -> str:
     linhas = [TIPOS[tipo]["legenda"].replace("5 ", f"{len(itens)} "), ""]
     for o, n in zip(itens, numeros):
-        linhas.append(f"#{n} · {o['titulo'][:60]} · {arte.brl(o['preco'])} (-{o['desconto']}%)")
-    linhas += ["", "👉 Link na bio: busque o número da oferta",
-               "💬 Comente QUERO que a gente te ajuda a achar",
+        extra = f" · {arte.brl(o['preco'])} (-{o['desconto']}%)" if mostrar_preco else ""
+        linhas.append(f"#{n} · {o['titulo'][:60]}{extra}")
+    linhas += ["", "👉 Preço atualizado no link da bio: busque o número da oferta",
+               "💬 Comente QUERO que a gente te manda o link no direct",
                "📲 Todas as ofertas na hora no Telegram (link na bio)",
-               "💾 Salve pra não perder e mande pra quem vai gostar", "",
-               "Links de afiliado. Preço e estoque podem mudar.", "",
-               "#achadinhos #achadinhosshopee #promoção #ofertas #ofertasdodia #compraInteligente"
-               + (" #bobbiegoods #canetapuff #colorir" if tipo == "tendencias" else " #baratinhos #ate50reais")]
+               "💾 Salve pra não perder e mande pra quem vai gostar"]
+    if tipo == "natal":
+        import natal
+        linhas += ["", natal.AVISO_ENTREGA]
+    linhas += ["", "Links de afiliado. Preço e estoque podem mudar.", "",
+               "#achadinhos #achadinhosshopee #promoção #ofertas #compraInteligente"
+               + {"tendencias": " #bobbiegoods #canetapuff #colorir",
+                  "natal": " #presentedenatal #natal2026 #amigosecreto"}.get(tipo, " #baratinhos")]
     return "\n".join(linhas)
 
 

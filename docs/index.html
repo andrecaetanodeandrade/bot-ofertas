@@ -34,6 +34,8 @@
   .de { font-size: 12px; color: var(--cinza); text-decoration: line-through; }
   .por { font-size: 21px; font-weight: 800; background: linear-gradient(90deg, var(--laranja), var(--rosa)); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.1; }
   .btn { margin-top: auto; align-self: flex-start; background: linear-gradient(135deg, var(--laranja), var(--rosa)); color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 12px; }
+  .quando { font-size: 10.5px; color: var(--cinza); margin-top: 2px; }
+  .natal { background: #1f7a4d; color: #fff; border-radius: 8px; padding: 2px 8px; }
   .vazio { text-align: center; color: var(--cinza); padding: 30px 0; }
   footer { text-align: center; font-size: 12px; color: var(--cinza); padding: 0 20px 30px; }
 </style>
@@ -55,6 +57,8 @@
 const brl = v => v == null ? "" : v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let ofertas = [];
+const JANELA_HORAS = 48;  // só mostra ofertas recentes, pra não exibir preço velho
+const quando = d => { const x = new Date(d); return x.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + " às " + x.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); };
 
 function card(o, destaque) {
   const foto = o.imagem ? `style="background-image:url('${esc(o.imagem)}')"` : "";
@@ -62,10 +66,11 @@ function card(o, destaque) {
   return `<div class="card${destaque ? " destaque" : ""}" id="o${o.numero}">
     <div class="foto" ${foto}>${o.imagem ? "" : esc(o.loja)}</div>
     <div class="corpo">
-      <div class="topo"><span class="num">#${o.numero}</span>${o.desconto ? `<span class="off">-${o.desconto}%</span>` : ""}<span class="loja">${esc(o.loja)}</span></div>
+      <div class="topo"><span class="num">#${o.numero}</span>${o.desconto ? `<span class="off">-${o.desconto}%</span>` : ""}${o.natal ? `<span class="natal">Natal</span>` : ""}<span class="loja">${esc(o.loja)}</span></div>
       <div class="titulo">${esc(o.titulo)}</div>
       ${o.preco_antigo ? `<div class="de">${brl(o.preco_antigo)}</div>` : ""}
       <div class="por">${brl(o.preco)}</div>
+      <div class="quando">Preço visto em ${quando(o.data)} · confira na loja</div>
       <a class="btn" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">${acao} →</a>
     </div></div>`;
 }
@@ -79,12 +84,13 @@ function render() {
   }
   document.getElementById("lista").innerHTML = itens.length
     ? itens.map(o => card(o, o.numero === alvo)).join("")
-    : `<p class="vazio">Nenhuma oferta encontrada${q ? " para “" + esc(q) + "”" : ""}.</p>`;
+    : `<p class="vazio">Nenhuma oferta encontrada${q ? " para “" + esc(q) + "”" : ""}.${alvo ? "<br>Essa oferta pode ter expirado: as ofertas ficam aqui por 48h." : ""}</p>`;
 }
 
 fetch("ofertas.json?v=" + Date.now()).then(r => r.json()).then(d => {
-  ofertas = (d.ofertas || []).slice().reverse();
-  document.getElementById("info").textContent = `${ofertas.length} ofertas · atualizado em ${d.atualizado || "-"}`;
+  const limite = Date.now() - JANELA_HORAS * 3600 * 1000;
+  ofertas = (d.ofertas || []).filter(o => new Date(o.data).getTime() >= limite).reverse();
+  document.getElementById("info").textContent = `${ofertas.length} ofertas das últimas ${JANELA_HORAS}h · atualizado em ${d.atualizado || "-"}`;
   const n = new URLSearchParams(location.search).get("oferta") || location.hash.replace("#", "");
   if (n) document.getElementById("q").value = n;
   render();

@@ -22,6 +22,7 @@ import yaml
 import arte
 import carrossel
 import mercadolivre
+import natal
 import publicar
 import shopee
 import textos
@@ -97,8 +98,14 @@ def postar_ofertas(cfg: dict) -> None:
                     print(f"[aviso] Shopee falhou em '{p}': {e}")
             return [o for o in shopee.filtrar(cand, sc) if o["id"] not in hist]
 
-        # Tendência primeiro (se a busca dela trouxer promoção boa, ganha a vaga)
-        boas = (buscar_boas([tendencia]) if tendencia else []) + buscar_boas(palavras)
+        # Natal primeiro (na campanha), depois tendência, depois achadinhos variados
+        de_natal = []
+        if natal.ativo(cfg) and random.random() < cfg["natal"].get("chance_por_rodada", 0.5):
+            termo = random.choice(cfg["natal"]["palavras"])
+            de_natal = buscar_boas([termo])
+            for o in de_natal:
+                o["natal"] = True
+        boas = de_natal + (buscar_boas([tendencia]) if tendencia else []) + buscar_boas(palavras)
         vistos = set()
         for o in boas:
             if o["id"] not in vistos:
@@ -167,6 +174,14 @@ def postar_instagram(cfg: dict) -> None:
     try:
         rel = f"docs/img/oferta-{n}.jpg"
         arte.salvar(o, n, RAIZ / rel)
+        if not cig.get("feed_ofertas", False):
+            # Só story: some em 24h, sem risco de preço desatualizado no feed
+            titulo = natal.selo() if o.get("natal") else "OFERTA DO MOMENTO"
+            rodape = "Confira o prazo de entrega pro seu CEP" if o.get("natal") else None
+            sid = postar_story(RAIZ / rel, f"docs/img/story-{n}.jpg", numero=n, titulo=titulo, rodape=rodape)
+            if sid:
+                vitrine.marcar_instagram(n, sid)
+            return
         vitrine.enviar_para_github(f"Arte da oferta #{n}")
         url = vitrine.url_publica(rel)
         time.sleep(10)  # dá tempo do GitHub servir o arquivo
@@ -179,19 +194,21 @@ def postar_instagram(cfg: dict) -> None:
         traceback.print_exc()
 
 
-def postar_story(arte_post: Path, rel_story: str, numero=None, titulo="OFERTA DO MOMENTO") -> None:
+def postar_story(arte_post: Path, rel_story: str, numero=None, titulo="OFERTA DO MOMENTO", rodape=None):
     if not cfg_global.get("instagram", {}).get("stories", True):
-        return
+        return None
     try:
         from PIL import Image
-        arte.story(Image.open(arte_post), numero, titulo).save(RAIZ / rel_story, "JPEG", quality=90)
+        arte.story(Image.open(arte_post), numero, titulo, rodape).save(RAIZ / rel_story, "JPEG", quality=90)
         vitrine.enviar_para_github(f"Story {rel_story}")
         time.sleep(8)
-        publicar.instagram_story(vitrine.url_publica(rel_story))
+        sid = publicar.instagram_story(vitrine.url_publica(rel_story))
         print(f"Instagram: story publicado ({rel_story})")
+        return sid
     except Exception:
         print("[erro] story falhou")
         traceback.print_exc()
+        return None
 
 
 def postar_fixados() -> None:
@@ -233,7 +250,7 @@ def postar_carrossel(cfg: dict) -> bool:
     if not repo_publico():
         print("[carrossel] repositório não está público")
         return False
-    tipo = carrossel.tipo_de_hoje()
+    tipo = carrossel.tipo_de_hoje(cfg)
     hist = carregar_historico()
     itens = carrossel.buscar_itens(tipo, cfg, hist)
     if len(itens) < 3:
@@ -245,7 +262,7 @@ def postar_carrossel(cfg: dict) -> bool:
         carrossel.capa(tipo, itens).save(RAIZ / rels[0], "JPEG", quality=90)
         for o, n in zip(itens, numeros):
             rel = f"docs/img/oferta-{n}.jpg"
-            arte.salvar(o, n, RAIZ / rel)
+            arte.salvar(o, n, RAIZ / rel, mostrar_preco=cc.get("mostrar_preco", True))
             rels.append(rel)
         rel = f"docs/img/carrossel-{numeros[0]}-fim.jpg"
         carrossel.final(numeros).save(RAIZ / rel, "JPEG", quality=90)
@@ -255,7 +272,7 @@ def postar_carrossel(cfg: dict) -> bool:
         salvar_historico(hist, cfg["dias_sem_repetir"])
         vitrine.enviar_para_github(f"Carrossel {tipo} (ofertas #{numeros[0]}-#{numeros[-1]})")
         time.sleep(10)
-        media_id = publicar.instagram_carrossel(carrossel.legenda(tipo, itens, numeros),
+        media_id = publicar.instagram_carrossel(carrossel.legenda(tipo, itens, numeros, cc.get("mostrar_preco", False)),
                                                 [vitrine.url_publica(r) for r in rels])
         carrossel.registrar_feito(tipo, numeros, media_id)
         for n in numeros:

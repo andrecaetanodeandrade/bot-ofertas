@@ -31,11 +31,20 @@ def _linhas_preco(o: dict) -> list[str]:
 
 
 def telegram(o: dict, nome_canal: str) -> str:
-    t = [f"<b>{random.choice(CHAMADAS)}</b>", "", html.escape(o["titulo"][:150]), ""]
+    if o.get("natal"):
+        import natal
+        topo = f"<b>{natal.chamada_telegram()}</b>"
+    else:
+        topo = f"<b>{random.choice(CHAMADAS)}</b>"
+    t = [topo, "", html.escape(o["titulo"][:150]), ""]
     t += [html.escape(l) for l in _linhas_preco(o)]
     if o.get("nota"):
         t.append(f"⭐ {_nota(o['nota'])}  ·  {o.get('vendas', 0)}+ vendidos")
-    t += ["", f"🛍️ {o['loja']}: {o['link']}", "", f"<i>{AVISO}</i>", f"— {html.escape(nome_canal)}"]
+    t += ["", f"🛍️ {o['loja']}: {o['link']}"]
+    if o.get("natal"):
+        import natal
+        t.append(html.escape(natal.AVISO_ENTREGA))
+    t += ["", f"<i>{AVISO}</i>", f"— {html.escape(nome_canal)}"]
     return "\n".join(t)
 
 

@@ -53,6 +53,7 @@ def registrar(oferta: dict) -> int:
         "imagem": oferta.get("imagem"),
         "link": oferta["link"],
         "instagram": False,
+        "natal": bool(oferta.get("natal")),
     })
     salvar(dados)
     return n

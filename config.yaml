@@ -79,16 +79,20 @@ telegram:
 
 instagram:
   ativo: true
-  max_por_dia: 5          # posts no feed por dia (só as melhores ofertas)
-  intervalo_minutos: 150  # tempo mínimo entre um post e outro
-  stories: true           # cada post do feed também vira story
+  # Ofertas com preço vão SÓ para os stories (somem em 24h, sem risco de preço velho no feed).
+  # O feed recebe só o carrossel diário, sem preços.
+  feed_ofertas: false
+  max_por_dia: 8          # stories de oferta por dia
+  intervalo_minutos: 90   # tempo mínimo entre um story e outro
+  stories: true
   hora_inicio: 9
-  hora_fim: 21
+  hora_fim: 22
 
 # ---------------- CARROSSEL DIÁRIO (Instagram) ----------------
 # 1 por dia, à noite, alternando "Achados até R$ 50" e "Em alta" (tendências)
 carrossel:
   ativo: true
+  mostrar_preco: false    # feed sem preço: o preço atualizado fica no link
   hora_inicio: 19
   hora_fim: 21
   itens: 5
@@ -100,3 +104,38 @@ carrossel:
 quero:
   ativo: true
   direct_liberado: true
+
+# ---------------- ESPECIAL DE NATAL ----------------
+# Entre as datas abaixo, parte das buscas vai para presentes de Natal, com selo
+# "Natal · faltam X dias" e aviso para conferir o prazo de entrega pro CEP.
+natal:
+  ativo: true
+  inicio: 2026-12-09
+  fim: 2026-12-20          # depois disso a entrega antes do Natal fica arriscada
+  chance_por_rodada: 0.6   # em 60% das rodadas a 1ª busca é de presente de Natal
+  palavras:
+    - presente de natal
+    - kit presente feminino
+    - kit presente masculino
+    - perfume importado
+    - kit maquiagem
+    - kit skincare presente
+    - fone bluetooth
+    - smartwatch
+    - caixa de som bluetooth
+    - mini projetor
+    - luminária led
+    - brinquedo infantil
+    - boneca
+    - carrinho de controle remoto
+    - blocos de montar
+    - pelúcia
+    - pijama de natal
+    - decoração de natal
+    - pisca pisca led
+    - árvore de natal
+    - amigo secreto
+    - garrafa térmica
+    - kit churrasco
+    - bobbie goods
+    - caneta puff

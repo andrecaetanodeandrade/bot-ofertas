@@ -78,7 +78,7 @@ def cartao_arredondado(img, caixa, raio, cor, sombra=True):
     ImageDraw.Draw(img).rounded_rectangle(caixa, raio, fill=cor)
 
 
-def gerar(oferta: dict, numero: int) -> Image.Image:
+def gerar(oferta: dict, numero: int, mostrar_preco: bool = True) -> Image.Image:
     img = Image.new("RGBA", (W, H), CREME + (255,))
     d = ImageDraw.Draw(img)
 
@@ -114,7 +114,7 @@ def gerar(oferta: dict, numero: int) -> Image.Image:
     d = ImageDraw.Draw(img)
 
     # Selo de desconto
-    if oferta.get("desconto"):
+    if oferta.get("desconto") and mostrar_preco:
         r = 118
         sx, sy = cx1 - 60, cy0 + 150
         selo = Image.new("RGBA", (r * 2 + 40, r * 2 + 40), (0, 0, 0, 0))
@@ -147,23 +147,28 @@ def gerar(oferta: dict, numero: int) -> Image.Image:
         y += 54
 
     # Preços
-    y = 1000
-    if oferta.get("preco_antigo"):
-        de = f"De {brl(oferta['preco_antigo'])}"
-        fde = fonte("Medium", 38)
-        d.text((60, y), de, font=fde, fill=CINZA)
-        dw = d.textlength(de, font=fde)
-        d.line((60 + d.textlength('De ', font=fde), y + 29, 60 + dw, y + 29), fill=CINZA, width=4)
-    if oferta.get("preco"):
-        yp = 1060
-        fp = fonte("ExtraBold", 104)
-        preco_img = Image.new("RGBA", (W, 150), (0, 0, 0, 0))
-        ImageDraw.Draw(preco_img).text((0, 0), brl(oferta["preco"]), font=fp, fill=BRANCO)
-        grad = gradiente(W, 150).convert("RGBA")
-        grad.putalpha(preco_img.split()[3])
-        img.alpha_composite(grad, (148, yp))
-        d = ImageDraw.Draw(img)
-        d.text((60, yp + 56), "Por", font=fonte("Bold", 40), fill=AZUL)
+    if not mostrar_preco:
+        d.rounded_rectangle((60, 1040, W - 60, 1160), 40, fill=BRANCO)
+        d.text((W / 2, 1080), "Preço atualizado no link da bio", font=fonte("Bold", 40), fill=AZUL, anchor="mm")
+        d.text((W / 2, 1128), f"Busque a oferta #{numero}", font=fonte("SemiBold", 32), fill=ROSA, anchor="mm")
+    else:
+        y = 1000
+        if oferta.get("preco_antigo"):
+            de = f"De {brl(oferta['preco_antigo'])}"
+            fde = fonte("Medium", 38)
+            d.text((60, y), de, font=fde, fill=CINZA)
+            dw = d.textlength(de, font=fde)
+            d.line((60 + d.textlength('De ', font=fde), y + 29, 60 + dw, y + 29), fill=CINZA, width=4)
+        if oferta.get("preco"):
+            yp = 1060
+            fp = fonte("ExtraBold", 104)
+            preco_img = Image.new("RGBA", (W, 150), (0, 0, 0, 0))
+            ImageDraw.Draw(preco_img).text((0, 0), brl(oferta["preco"]), font=fp, fill=BRANCO)
+            grad = gradiente(W, 150).convert("RGBA")
+            grad.putalpha(preco_img.split()[3])
+            img.alpha_composite(grad, (148, yp))
+            d = ImageDraw.Draw(img)
+            d.text((60, yp + 56), "Por", font=fonte("Bold", 40), fill=AZUL)
 
     # Rodapé
     d.rounded_rectangle((60, 1210, W - 60, 1300), 45, fill=AZUL)
@@ -172,16 +177,16 @@ def gerar(oferta: dict, numero: int) -> Image.Image:
     return img.convert("RGB")
 
 
-def salvar(oferta: dict, numero: int, destino: Path) -> Path:
+def salvar(oferta: dict, numero: int, destino: Path, mostrar_preco: bool = True) -> Path:
     destino.parent.mkdir(parents=True, exist_ok=True)
-    gerar(oferta, numero).save(destino, "JPEG", quality=90)
+    gerar(oferta, numero, mostrar_preco).save(destino, "JPEG", quality=90)
     return destino
 
 
 SW, SH = 1080, 1920
 
 
-def story(imagem_post: Image.Image, numero=None, titulo_topo="OFERTA DO MOMENTO") -> Image.Image:
+def story(imagem_post: Image.Image, numero=None, titulo_topo="OFERTA DO MOMENTO", rodape=None) -> Image.Image:
     """Story 1080x1920: a arte do post no centro, com chamada pro link da bio."""
     img = gradiente(SW, SH).convert("RGBA")
     d = ImageDraw.Draw(img)
@@ -198,4 +203,6 @@ def story(imagem_post: Image.Image, numero=None, titulo_topo="OFERTA DO MOMENTO"
     d.text((SW / 2, 1560), "Toque no perfil e abra", font=fonte("SemiBold", 46), fill=BRANCO, anchor="mm")
     txt = f"o link da bio: oferta #{numero}" if numero else "o link da bio"
     d.text((SW / 2, 1630), txt, font=fonte("ExtraBold", 54), fill=AMARELO, anchor="mm")
+    if rodape:
+        d.text((SW / 2, 1740), rodape, font=fonte("SemiBold", 34), fill=BRANCO, anchor="mm")
     return img.convert("RGB")

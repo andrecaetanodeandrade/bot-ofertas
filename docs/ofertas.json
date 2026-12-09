@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 15,
+ "ultimo_numero": 17,
  "ofertas": [
   {
    "numero": 1,
@@ -244,9 +244,39 @@
    "natal": false,
    "ig_em": "2026-12-09T12:29-03:00",
    "ig_id": "17927279766222359"
+  },
+  {
+   "numero": 16,
+   "data": "2026-12-09T13:46-03:00",
+   "loja": "Shopee",
+   "titulo": "ROMANTIC CROWN Mochila de Viagem Expansível, Bolsa Executiva Notebook Masculina e Feminina Trabalho,Grande,Reforçada",
+   "preco": 99.98,
+   "preco_antigo": 714.14,
+   "desconto": 86,
+   "nota": 5.0,
+   "vendas": 4578,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820la-mu7g0m7pk9vl21",
+   "link": "https://s.shopee.com.br/9AQpxxO7VP",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 17,
+   "data": "2026-12-09T13:46-03:00",
+   "loja": "Mercado Livre",
+   "titulo": "Parafusadeira 21V + Esmerilhadeira 780W + 40 Soquetes Black Tools",
+   "preco": 299.9,
+   "preco_antigo": 459.9,
+   "desconto": 35,
+   "nota": null,
+   "vendas": null,
+   "imagem": null,
+   "link": "https://meli.la/2wB9fXX",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "09/12/2026 12:29",
+ "atualizado": "09/12/2026 13:46",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

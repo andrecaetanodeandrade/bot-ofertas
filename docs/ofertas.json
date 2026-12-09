@@ -155,8 +155,10 @@
    "vendas": 3273,
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rcc9-m68rilu77v4oc4",
    "link": "https://s.shopee.com.br/6q2uuW9i4h",
-   "instagram": false,
-   "natal": true
+   "instagram": true,
+   "natal": true,
+   "ig_em": "2026-12-09T09:37-03:00",
+   "ig_id": "18129893833902976"
   }
  ],
  "atualizado": "09/12/2026 09:37",

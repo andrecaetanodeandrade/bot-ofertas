@@ -102,27 +102,31 @@ def buscar_itens(tipo: str, cfg: dict, hist: dict) -> list[dict]:
     sc, cc = cfg["shopee"], cfg.get("carrossel", {})
     n = cc.get("itens", 5)
     termos = list(sc.get("tendencias", [])) if tipo == "tendencias" else random.sample(sc["palavras_chave"], min(8, len(sc["palavras_chave"])))
-    cand = []
+    filtros = dict(sc, desconto_minimo=cc.get("desconto_minimo", 20))
+    por_termo = []
     for p in termos:
         try:
-            cand += shopee.buscar(p)
+            res = shopee.buscar(p)
         except Exception as e:
             print(f"[carrossel] Shopee falhou em '{p}': {e}")
-    if tipo == "ate50":
-        cand = [o for o in cand if o["preco"] and o["preco"] <= cc.get("preco_max", 50)]
-    # filtros um pouco mais flexíveis no desconto, mantendo qualidade
-    filtros = dict(sc, desconto_minimo=cc.get("desconto_minimo", 20))
-    boas = [o for o in shopee.filtrar(cand, filtros) if o["id"] not in hist and o.get("imagem")]
-    itens, vistos, nomes = [], set(), set()
-    for o in boas:
-        chave = o["titulo"][:25].lower()
-        if o["id"] in vistos or chave in nomes:
             continue
-        vistos.add(o["id"])
-        nomes.add(chave)
-        itens.append(o)
-        if len(itens) >= n:
-            break
+        if tipo == "ate50":
+            res = [o for o in res if o["preco"] and o["preco"] <= cc.get("preco_max", 50)]
+        por_termo.append([o for o in shopee.filtrar(res, filtros) if o["id"] not in hist and o.get("imagem")])
+    # variedade: pega a melhor de cada busca, depois a 2ª de cada, e assim por diante
+    itens, vistos, nomes = [], set(), set()
+    for rodada in range(10):
+        for lista in por_termo:
+            if rodada < len(lista):
+                o = lista[rodada]
+                chave = o["titulo"][:25].lower()
+                if o["id"] in vistos or chave in nomes:
+                    continue
+                vistos.add(o["id"])
+                nomes.add(chave)
+                itens.append(o)
+                if len(itens) >= n:
+                    return itens
     return itens
 
 

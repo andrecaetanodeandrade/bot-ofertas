@@ -16,8 +16,8 @@
 
 const GRAPH = "https://graph.facebook.com/v22.0";
 const SHOPEE = "https://open-api.affiliate.shopee.com.br/graphql";
-const DADOS = "https://raw.githubusercontent.com/andrecaetanodeandrade/bot-ofertas/main/docs/ofertas.json";
-const VITRINE = "https://andrecaetanodeandrade.github.io/bot-ofertas/";
+const DADOS = "https://raw.githubusercontent.com/comprainteligentepromo/ofertas/main/docs/ofertas.json";
+const VITRINE = "https://comprainteligentepromo.github.io/ofertas/";
 const QUERO = /\b(quero|link|manda|valor|pre[çc]o)\b/i;
 const FIM_NATAL = "2026-12-20";
 const emAndamento = new Set();

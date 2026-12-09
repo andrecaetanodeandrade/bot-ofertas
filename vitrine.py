@@ -94,7 +94,7 @@ def marcar_instagram(numero: int, media_id: str) -> None:
 
 
 def repo_atual() -> str:
-    return os.environ.get("GITHUB_REPOSITORY", "andrecaetanodeandrade/bot-ofertas")
+    return os.environ.get("GITHUB_REPOSITORY", "comprainteligentepromo/ofertas")
 
 
 def url_site(caminho: str = "") -> str:

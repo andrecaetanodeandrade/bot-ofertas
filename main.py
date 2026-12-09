@@ -146,6 +146,15 @@ def postar_instagram(cfg: dict) -> None:
     if not cig.get("ativo") or TESTE:
         return
     manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    # As artes precisam estar num endereço público (repositório público)
+    try:
+        import requests
+        if requests.head(vitrine.url_publica("docs/logo.png"), timeout=15).status_code != 200:
+            print("[instagram] repositório ainda não está público: pulando o Instagram")
+            return
+    except Exception as e:
+        print(f"[instagram] não consegui checar o endereço público: {e}")
+        return
     o = vitrine.escolher_para_instagram(cig, manual=manual)
     if not o:
         return

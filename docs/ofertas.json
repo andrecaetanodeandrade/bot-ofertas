@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 50,
+ "ultimo_numero": 51,
  "ofertas": [
   {
    "numero": 1,
@@ -842,9 +842,24 @@
    "ig_em": "2026-12-10T19:11-03:00",
    "ig_id": "18132472501859618",
    "ig_tipo": "reel"
+  },
+  {
+   "numero": 51,
+   "data": "2026-12-10T20:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Relicário Colar Com Foto Masculino Mini Bíblia Livro + 2 Fotos Com Caixinha de Presente Amigo Secreto Presente Natal",
+   "preco": 45.9,
+   "preco_antigo": 139.09,
+   "desconto": 67,
+   "nota": 4.9,
+   "vendas": 340,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-81ztk-mkod15d7qarm9f",
+   "link": "https://s.shopee.com.br/7pvTvj8m2p",
+   "instagram": false,
+   "natal": true
   }
  ],
- "atualizado": "10/12/2026 19:11",
+ "atualizado": "10/12/2026 20:08",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

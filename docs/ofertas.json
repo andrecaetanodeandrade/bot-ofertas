@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 26,
+ "ultimo_numero": 28,
  "ofertas": [
   {
    "numero": 1,
@@ -434,9 +434,39 @@
    "ig_em": "2026-12-10T08:08-03:00",
    "ig_id": "18111990083205115",
    "ig_tipo": "story"
+  },
+  {
+   "numero": 27,
+   "data": "2026-12-10T09:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Elástico Extensor de Exercícios Pull Reducer Multi Função Academia Em Casa Uso Profissional",
+   "preco": 15.88,
+   "preco_antigo": 69.04,
+   "desconto": 77,
+   "nota": 4.8,
+   "vendas": 913,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-823q1-mp87z59k99fx55",
+   "link": "https://s.shopee.com.br/20xgiXTpy8",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 28,
+   "data": "2026-12-10T09:08-03:00",
+   "loja": "Mercado Livre",
+   "titulo": "Creatina Dark Lab Premium Pure 300g",
+   "preco": 39.9,
+   "preco_antigo": 78.9,
+   "desconto": 49,
+   "nota": null,
+   "vendas": null,
+   "imagem": null,
+   "link": "https://meli.la/1K962Lg",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "10/12/2026 08:08",
+ "atualizado": "10/12/2026 09:08",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

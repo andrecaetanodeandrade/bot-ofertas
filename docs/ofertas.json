@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 40,
+ "ultimo_numero": 42,
  "ofertas": [
   {
    "numero": 1,
@@ -671,9 +671,39 @@
    "link": "https://meli.la/2eYZV2p",
    "instagram": false,
    "natal": false
+  },
+  {
+   "numero": 41,
+   "data": "2026-12-10T16:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Garrafa Térmica Portátil de 350/600/800ml em Aço Inoxidável 304---Miranda",
+   "preco": 27.48,
+   "preco_antigo": 101.78,
+   "desconto": 73,
+   "nota": 4.9,
+   "vendas": 2046,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lj-mm7gd5k50p34b7",
+   "link": "https://s.shopee.com.br/1W1QFqwugd",
+   "instagram": false,
+   "natal": true
+  },
+  {
+   "numero": 42,
+   "data": "2026-12-10T16:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Garrafa Modus Térmica 1000ml Aço Inoxidável Com Alça Paracord Garrafa Térmica Café",
+   "preco": 59.99,
+   "preco_antigo": 181.79,
+   "desconto": 67,
+   "nota": 5.0,
+   "vendas": 2905,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m6ryvmadhah3fb",
+   "link": "https://s.shopee.com.br/9zzyNTQYR5",
+   "instagram": false,
+   "natal": true
   }
  ],
- "atualizado": "10/12/2026 15:08",
+ "atualizado": "10/12/2026 16:08",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

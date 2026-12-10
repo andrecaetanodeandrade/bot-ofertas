@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 32,
+ "ultimo_numero": 38,
  "ofertas": [
   {
    "numero": 1,
@@ -533,9 +533,99 @@
    "link": "https://s.shopee.com.br/3g5utBEu4q",
    "instagram": false,
    "natal": true
+  },
+  {
+   "numero": 33,
+   "data": "2026-12-10T13:08-03:00",
+   "loja": "Mercado Livre",
+   "titulo": "Jogo de Toalhas Buddemeyer Bella Extra Soft 4 Peças",
+   "preco": 178.9,
+   "preco_antigo": 229.9,
+   "desconto": 22,
+   "nota": null,
+   "vendas": null,
+   "imagem": null,
+   "link": "https://meli.la/1gFGXjy",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 34,
+   "data": "2026-12-10T13:09-03:00",
+   "loja": "Shopee",
+   "titulo": "kit Smartwatch Relógio Inteligente Digital Feminino Calculadora Amoled 2.0 \" HD Masculino Bluetooth Chamada Presente",
+   "preco": 47.99,
+   "preco_antigo": 123.05,
+   "desconto": 61,
+   "nota": 4.8,
+   "vendas": 192,
+   "imagem": "https://cf.shopee.com.br/file/cn-11134207-820l4-mqcpya3mpg5e38",
+   "link": "https://s.shopee.com.br/4fyS9wb8fi",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 35,
+   "data": "2026-12-10T13:09-03:00",
+   "loja": "Shopee",
+   "titulo": "Abajur Recarregável Touch Luminária Retrátil em Aço com Luz de Led Branco Quente Ajustável-USB",
+   "preco": 32.99,
+   "preco_antigo": 99.97,
+   "desconto": 67,
+   "nota": 4.8,
+   "vendas": 4637,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-mbpku4t6ql3t16",
+   "link": "https://s.shopee.com.br/1159iIFzMt",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 36,
+   "data": "2026-12-10T13:09-03:00",
+   "loja": "Shopee",
+   "titulo": "Kit Skin Care Completo Algodão doce Infantil Bio Instinto 3 itens",
+   "preco": 39.5,
+   "preco_antigo": 69.3,
+   "desconto": 43,
+   "nota": 4.9,
+   "vendas": 184,
+   "imagem": "https://cf.shopee.com.br/file/br-11134211-820me-mvtno2wpq77n3c",
+   "link": "https://s.shopee.com.br/4fyS9yAHD6",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 37,
+   "data": "2026-12-10T13:09-03:00",
+   "loja": "Shopee",
+   "titulo": "Blocos de Montar Magnéticos Construção Brinquedo Infantil",
+   "preco": 129.0,
+   "preco_antigo": 992.31,
+   "desconto": 87,
+   "nota": 5.0,
+   "vendas": 617,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m1qoewmnz25m9e",
+   "link": "https://s.shopee.com.br/7KzDKsM7fj",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 38,
+   "data": "2026-12-10T13:09-03:00",
+   "loja": "Shopee",
+   "titulo": "DIY Bloco De Construção De Natal Boneco De Neve Elk Papai Noel Modelo Micro Tijolo Árvore Decoração Crianças Brinquedo Presente",
+   "preco": 6.59,
+   "preco_antigo": 94.14,
+   "desconto": 93,
+   "nota": 4.8,
+   "vendas": 5110,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdw5-m13xxmtujkr2bd",
+   "link": "https://s.shopee.com.br/9V3hurZWsV",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "10/12/2026 11:56",
+ "atualizado": "10/12/2026 13:09",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

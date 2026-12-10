@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 22,
+ "ultimo_numero": 25,
  "ofertas": [
   {
    "numero": 1,
@@ -368,9 +368,54 @@
    "link": "https://meli.la/1ehNLVj",
    "instagram": false,
    "natal": false
+  },
+  {
+   "numero": 23,
+   "data": "2026-12-09T22:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Kit 6 Forma de Silicone para Fritadeira Air Fryer com Alça Antiaderente Cozinha",
+   "preco": 12.49,
+   "preco_antigo": 69.39,
+   "desconto": 82,
+   "nota": 4.6,
+   "vendas": 7055,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-81ztc-mk35l9kuakg158",
+   "link": "https://s.shopee.com.br/2gDMmQnbBn",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 24,
+   "data": "2026-12-09T22:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Kit 100 Forma de airfryer descartavel antiaderente de papel cozinha quadrado fritadeira cozimento",
+   "preco": 16.99,
+   "preco_antigo": 70.79,
+   "desconto": 76,
+   "nota": 4.7,
+   "vendas": 3296,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820l5-mvhiu678rkea1f",
+   "link": "https://s.shopee.com.br/4Vf0xngcTE",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 25,
+   "data": "2026-12-09T22:08-03:00",
+   "loja": "Mercado Livre",
+   "titulo": "Fone Anker Soundcore P30i",
+   "preco": 189.0,
+   "preco_antigo": 389.0,
+   "desconto": 51,
+   "nota": null,
+   "vendas": null,
+   "imagem": null,
+   "link": "https://meli.la/2kPxjga",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "09/12/2026 21:05",
+ "atualizado": "09/12/2026 22:08",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

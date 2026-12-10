@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 28,
+ "ultimo_numero": 29,
  "ofertas": [
   {
    "numero": 1,
@@ -467,9 +467,24 @@
    "link": "https://meli.la/1K962Lg",
    "instagram": false,
    "natal": false
+  },
+  {
+   "numero": 29,
+   "data": "2026-12-10T10:08-03:00",
+   "loja": "Shopee",
+   "titulo": "1/2/3/4 Suportes Organizadores De Metal Para Banheiro E Cozinha Rack De Parede Prateleira Porta Shampoo",
+   "preco": 10.58,
+   "preco_antigo": 96.18,
+   "desconto": 89,
+   "nota": 4.8,
+   "vendas": 5589,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820mb-mpf8btxmai2u62",
+   "link": "https://s.shopee.com.br/9V3hiS7ru5",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "10/12/2026 09:08",
+ "atualizado": "10/12/2026 10:08",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

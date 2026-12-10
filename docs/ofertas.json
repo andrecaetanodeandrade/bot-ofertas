@@ -561,8 +561,11 @@
    "vendas": 192,
    "imagem": "https://cf.shopee.com.br/file/cn-11134207-820l4-mqcpya3mpg5e38",
    "link": "https://s.shopee.com.br/4fyS9wb8fi",
-   "instagram": false,
-   "natal": false
+   "instagram": true,
+   "natal": false,
+   "ig_em": "2026-12-10T13:10-03:00",
+   "ig_id": "18150756043583541",
+   "ig_tipo": "carrossel"
   },
   {
    "numero": 35,
@@ -576,8 +579,11 @@
    "vendas": 4637,
    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-mbpku4t6ql3t16",
    "link": "https://s.shopee.com.br/1159iIFzMt",
-   "instagram": false,
-   "natal": false
+   "instagram": true,
+   "natal": false,
+   "ig_em": "2026-12-10T13:10-03:00",
+   "ig_id": "18150756043583541",
+   "ig_tipo": "carrossel"
   },
   {
    "numero": 36,
@@ -591,8 +597,11 @@
    "vendas": 184,
    "imagem": "https://cf.shopee.com.br/file/br-11134211-820me-mvtno2wpq77n3c",
    "link": "https://s.shopee.com.br/4fyS9yAHD6",
-   "instagram": false,
-   "natal": false
+   "instagram": true,
+   "natal": false,
+   "ig_em": "2026-12-10T13:10-03:00",
+   "ig_id": "18150756043583541",
+   "ig_tipo": "carrossel"
   },
   {
    "numero": 37,
@@ -606,8 +615,11 @@
    "vendas": 617,
    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m1qoewmnz25m9e",
    "link": "https://s.shopee.com.br/7KzDKsM7fj",
-   "instagram": false,
-   "natal": false
+   "instagram": true,
+   "natal": false,
+   "ig_em": "2026-12-10T13:10-03:00",
+   "ig_id": "18150756043583541",
+   "ig_tipo": "carrossel"
   },
   {
    "numero": 38,
@@ -621,11 +633,14 @@
    "vendas": 5110,
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdw5-m13xxmtujkr2bd",
    "link": "https://s.shopee.com.br/9V3hurZWsV",
-   "instagram": false,
-   "natal": false
+   "instagram": true,
+   "natal": false,
+   "ig_em": "2026-12-10T13:10-03:00",
+   "ig_id": "18150756043583541",
+   "ig_tipo": "carrossel"
   }
  ],
- "atualizado": "10/12/2026 13:09",
+ "atualizado": "10/12/2026 13:10",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",
@@ -637,6 +652,17 @@
     7
    ],
    "ig_id": "18347075977275941"
+  },
+  "2026-12-10": {
+   "tipo": "natal",
+   "ofertas": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "ig_id": "18150756043583541"
   }
  },
  "busca_post_id": "17994946530119136",

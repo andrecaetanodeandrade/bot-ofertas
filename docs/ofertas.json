@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 25,
+ "ultimo_numero": 26,
  "ofertas": [
   {
    "numero": 1,
@@ -416,9 +416,24 @@
    "link": "https://meli.la/2kPxjga",
    "instagram": false,
    "natal": false
+  },
+  {
+   "numero": 26,
+   "data": "2026-12-10T08:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Jogo de Lençol 400 fios Toque Suave e Acetinado Berço Solteiro Casal Queen King 02 e 03 Peças",
+   "preco": 15.89,
+   "preco_antigo": 158.9,
+   "desconto": 90,
+   "nota": 4.8,
+   "vendas": 16637,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m82atd2bm5f53a",
+   "link": "https://s.shopee.com.br/AAJONSM1BQ",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "09/12/2026 22:08",
+ "atualizado": "10/12/2026 08:08",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

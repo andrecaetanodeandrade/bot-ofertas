@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 38,
+ "ultimo_numero": 40,
  "ofertas": [
   {
    "numero": 1,
@@ -638,9 +638,39 @@
    "ig_em": "2026-12-10T13:10-03:00",
    "ig_id": "18150756043583541",
    "ig_tipo": "carrossel"
+  },
+  {
+   "numero": 39,
+   "data": "2026-12-10T15:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Garrafa Térmica WATERSY 500ml - 48h Frio! Perfeita para Academia, Futebol e Dia a Dia⚽🏋️",
+   "preco": 27.98,
+   "preco_antigo": 116.58,
+   "desconto": 76,
+   "nota": 5.0,
+   "vendas": 5520,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lb-msl12l6zbq4k5a",
+   "link": "https://s.shopee.com.br/60Tpc7fmYB",
+   "instagram": false,
+   "natal": true
+  },
+  {
+   "numero": 40,
+   "data": "2026-12-10T15:08-03:00",
+   "loja": "Mercado Livre",
+   "titulo": "Kit 4 Baby Dolls Pijama Feminino Estampado",
+   "preco": 48.01,
+   "preco_antigo": 120.0,
+   "desconto": 60,
+   "nota": null,
+   "vendas": null,
+   "imagem": null,
+   "link": "https://meli.la/2eYZV2p",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "10/12/2026 13:10",
+ "atualizado": "10/12/2026 15:08",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

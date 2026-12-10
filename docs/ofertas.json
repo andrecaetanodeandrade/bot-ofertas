@@ -651,8 +651,11 @@
    "vendas": 5520,
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lb-msl12l6zbq4k5a",
    "link": "https://s.shopee.com.br/60Tpc7fmYB",
-   "instagram": false,
-   "natal": true
+   "instagram": true,
+   "natal": true,
+   "ig_em": "2026-12-10T15:08-03:00",
+   "ig_id": "18162484729516325",
+   "ig_tipo": "story"
   },
   {
    "numero": 40,
@@ -709,7 +712,7 @@
    "ig_id": "17927279766222359"
   }
  },
- "ultima_rodada": "2026-12-10T13:10-03:00",
+ "ultima_rodada": "2026-12-10T15:08-03:00",
  "resumos": {
   "2026-12-09": true
  }

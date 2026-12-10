@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 42,
+ "ultimo_numero": 43,
  "ofertas": [
   {
    "numero": 1,
@@ -704,9 +704,24 @@
    "link": "https://s.shopee.com.br/9zzyNTQYR5",
    "instagram": false,
    "natal": true
+  },
+  {
+   "numero": 43,
+   "data": "2026-12-10T17:08-03:00",
+   "loja": "Shopee",
+   "titulo": "ROMANTIC CROWN Bolsa Feminina Pequena de Ombro Impermeável, Mini Tiracolo de Couro para Trabalho e Festa",
+   "preco": 69.98,
+   "preco_antigo": 699.8,
+   "desconto": 90,
+   "nota": 5.0,
+   "vendas": 4077,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lk-mwaxz4a3uigxd5",
+   "link": "https://s.shopee.com.br/1BOZrEXIoy",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "10/12/2026 16:08",
+ "atualizado": "10/12/2026 17:08",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

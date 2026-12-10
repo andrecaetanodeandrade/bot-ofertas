@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 29,
+ "ultimo_numero": 31,
  "ofertas": [
   {
    "numero": 1,
@@ -485,9 +485,39 @@
    "ig_em": "2026-12-10T10:08-03:00",
    "ig_id": "17935679199167545",
    "ig_tipo": "story"
+  },
+  {
+   "numero": 30,
+   "data": "2026-12-10T11:07-03:00",
+   "loja": "Shopee",
+   "titulo": "ROMANTIC CROWN Bolsa Feminina Mão Transversal Ombro Trançada Couro PU Vegan, Clutch Noite Balada Casamento Alça Ajustáve",
+   "preco": 69.98,
+   "preco_antigo": 699.8,
+   "desconto": 90,
+   "nota": 5.0,
+   "vendas": 2617,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lz-mwaxz4a3vx1da5",
+   "link": "https://s.shopee.com.br/AKcom4yPDt",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 31,
+   "data": "2026-12-10T11:07-03:00",
+   "loja": "Mercado Livre",
+   "titulo": "Mini Soprador de Ar Turbo Sem Fio USB-C",
+   "preco": 43.9,
+   "preco_antigo": 96.0,
+   "desconto": 54,
+   "nota": null,
+   "vendas": null,
+   "imagem": null,
+   "link": "https://meli.la/1cHea2a",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "10/12/2026 10:08",
+ "atualizado": "10/12/2026 11:07",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

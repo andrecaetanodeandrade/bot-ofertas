@@ -480,8 +480,11 @@
    "vendas": 5589,
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820mb-mpf8btxmai2u62",
    "link": "https://s.shopee.com.br/9V3hiS7ru5",
-   "instagram": false,
-   "natal": false
+   "instagram": true,
+   "natal": false,
+   "ig_em": "2026-12-10T10:08-03:00",
+   "ig_id": "17935679199167545",
+   "ig_tipo": "story"
   }
  ],
  "atualizado": "10/12/2026 10:08",
@@ -512,7 +515,7 @@
    "ig_id": "17927279766222359"
   }
  },
- "ultima_rodada": "2026-12-10T09:08-03:00",
+ "ultima_rodada": "2026-12-10T10:08-03:00",
  "resumos": {
   "2026-12-09": true
  }

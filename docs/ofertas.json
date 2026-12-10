@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 19,
+ "ultimo_numero": 22,
  "ofertas": [
   {
    "numero": 1,
@@ -320,9 +320,54 @@
    "link": "https://meli.la/2adHTBC",
    "instagram": false,
    "natal": false
+  },
+  {
+   "numero": 20,
+   "data": "2026-12-09T21:05-03:00",
+   "loja": "Shopee",
+   "titulo": "Arara 4/5 Andares Multiuso c/ Sapateira, Cabideiro e Suporte p/ Roupas, Tênis e Closet Quarto",
+   "preco": 41.99,
+   "preco_antigo": 174.96,
+   "desconto": 76,
+   "nota": 4.8,
+   "vendas": 5616,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7req6-m8dk5gglfv7k20",
+   "link": "https://s.shopee.com.br/80Et3vmk9B",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 21,
+   "data": "2026-12-09T21:05-03:00",
+   "loja": "Shopee",
+   "titulo": "Fita LED RGB 3528 5m 300 Leds com Controle Decoração Casa Loja Gesso Teto Sanca Vitrine",
+   "preco": 11.48,
+   "preco_antigo": 39.59,
+   "desconto": 71,
+   "nota": 4.7,
+   "vendas": 3160,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rbks-lnuai947xors77",
+   "link": "https://s.shopee.com.br/9pgXFIflQg",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 22,
+   "data": "2026-12-09T21:05-03:00",
+   "loja": "Mercado Livre",
+   "titulo": "Calça Mom Jeans Cintura Alta",
+   "preco": 59.9,
+   "preco_antigo": 99.99,
+   "desconto": 40,
+   "nota": null,
+   "vendas": null,
+   "imagem": null,
+   "link": "https://meli.la/1ehNLVj",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "09/12/2026 19:13",
+ "atualizado": "09/12/2026 21:05",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

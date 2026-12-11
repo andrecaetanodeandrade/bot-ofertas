@@ -21,3 +21,21 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: worker
+          secrets: |
+            TELEGRAM_TOKEN
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      - name: Ligar o webhook do Telegram (grupo de pedidos)
+        if: ${{ env.CF_TOKEN != '' }}
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+        run: |
+          TELEGRAM_TOKEN=$(printf "%s" "$TELEGRAM_TOKEN" | tr -d '[:space:]')
+          SEGREDO=$(printf "ci-%s" "$TELEGRAM_TOKEN" | sha256sum | cut -c1-40)
+          curl -s -o /dev/null -w "setWebhook: %{http_code}\n" "https://api.telegram.org/bot${TELEGRAM_TOKEN}/setWebhook" \
+            --data-urlencode "url=https://comprainteligente-robo.andrecaetanodeandrade.workers.dev/telegram" \
+            --data-urlencode "secret_token=${SEGREDO}" \
+            --data-urlencode 'allowed_updates=["message"]'
+          curl -s -o /dev/null -w "comandos: %{http_code}\n" "https://api.telegram.org/bot${TELEGRAM_TOKEN}/setMyCommands" \
+            --data-urlencode 'commands=[{"command":"buscar","description":"Buscar ofertas de um produto"},{"command":"start","description":"Como funciona"}]'
+

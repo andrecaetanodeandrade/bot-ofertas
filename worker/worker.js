@@ -48,6 +48,17 @@ export default {
       }
       return new Response("Compra Inteligente: robô no ar ✅", { status: 200 });
     }
+    if (req.method === "POST" && url.pathname === "/telegram") {
+      // webhook do Telegram: só aceita com o código secreto combinado
+      const segredo = await segredoTelegram(env);
+      if (!segredo || req.headers.get("X-Telegram-Bot-Api-Secret-Token") !== segredo) {
+        return new Response("não autorizado", { status: 401 });
+      }
+      let upd = {};
+      try { upd = await req.json(); } catch (_) { /* ignora */ }
+      ctx.waitUntil(tratarTelegram(upd, env).catch(e => console.log("erro telegram", e.message)));
+      return new Response("ok");
+    }
     if (req.method === "POST") {
       let corpo = {};
       try { corpo = await req.json(); } catch (_) { /* ignora */ }
@@ -65,6 +76,58 @@ export default {
     ctx.waitUntil(varrerPostsRecentes(env).catch(e => console.log("erro varredura", e.message)));
   },
 };
+
+// ---------------------------------------------------------------- Telegram (grupo de pedidos e conversa privada)
+const PEDIDO = /^(\/buscar(@\w+)?\s+|procuro\b|busco\b|quero\b|algu[eé]m (tem|sabe|indica)\b|onde (acho|encontro|compro)\b|tem (promo[çc][aã]o|oferta) (de|do|da)\b)/i;
+const ultimoPedido = new Map();
+
+async function segredoTelegram(env) {
+  if (!env.TELEGRAM_TOKEN) return null;
+  return (await sha256hex("ci-" + env.TELEGRAM_TOKEN.trim())).slice(0, 40);
+}
+
+async function tg(env, metodo, dados) {
+  const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_TOKEN.trim()}/${metodo}`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados),
+  });
+  if (!r.ok) console.log("telegram", metodo, r.status, (await r.text()).slice(0, 200));
+}
+
+const BOAS_VINDAS = "Oi! 😊 Eu sou o robô do Compra Inteligente.\n\n" +
+  "Me diga o produto que você procura (ex.: \"air fryer mondial 4 litros\") e eu busco na hora as 3 melhores ofertas da Shopee pra você.\n\n" +
+  "No grupo, comece a mensagem com \"procuro\" (ex.: \"procuro fone jbl\").\n" +
+  "Ofertas do dia: https://t.me/comprainteligentepromo";
+
+async function tratarTelegram(upd, env) {
+  const m = upd.message;
+  if (!m || !m.text || (m.from && m.from.is_bot)) return;
+  const privado = m.chat.type === "private";
+  const texto = m.text.trim();
+  if (/^\/(start|ajuda|help)\b/i.test(texto)) {
+    if (privado) await tg(env, "sendMessage", { chat_id: m.chat.id, text: BOAS_VINDAS });
+    return;
+  }
+  // no grupo, só responde pedidos ("procuro...", "/buscar ..."); no privado, qualquer texto
+  if (!privado && !PEDIDO.test(texto)) return;
+  const quem = `${m.chat.id}:${m.from && m.from.id}`;
+  if (Date.now() - (ultimoPedido.get(quem) || 0) < 15000) return;   // evita repetição em sequência
+  ultimoPedido.set(quem, Date.now());
+
+  const termo = limparBusca(texto.replace(/^\/buscar(@\w+)?\s+/i, ""));
+  if (termo.length < 3) {
+    await tg(env, "sendMessage", { chat_id: m.chat.id, reply_to_message_id: m.message_id,
+      text: "Me diga o produto com um pouco mais de detalhe (ex.: \"procuro mixer walita 800w\") 😉" });
+    return;
+  }
+  await tg(env, "sendChatAction", { chat_id: m.chat.id, action: "typing" });
+  let achados = null;
+  try { achados = await buscarShopee(termo, env, "telegram_grupo"); } catch (e) { console.log("busca tg", e.message); }
+  const resposta = achados === null
+    ? "A Shopee está instável agora 😕 Tenta de novo em alguns minutos?"
+    : textoBusca(termo, achados).replace("🔎 Busquei", "🔎 Busquei pra você");
+  await tg(env, "sendMessage", { chat_id: m.chat.id, reply_to_message_id: m.message_id, text: resposta,
+                                  link_preview_options: { is_disabled: true } });
+}
 
 // ---------------------------------------------------------------- relógio do bot
 /** Dispara o "Postar ofertas" no GitHub na hora certa (o agendamento do GitHub atrasa/pula). */
@@ -161,7 +224,7 @@ async function tratarComentario(c, env, dados) {
 function limparBusca(t) {
   return t.replace(/@\w[\w.]*/g, " ")
           .replace(/[^\p{L}\p{N}\s\-+.,"]/gu, " ")
-          .replace(/\b(eu\s+)?quero\b|\bprocuro\b|\bbusca(r)?\b|\bpor favor\b|\bpfv?\b|\b(me\s+)?manda\b|\blink\b|\bvalor\b|\bpre[çc]o\b|\btem\b|\balgu[eé]m\b/gi, " ")
+          .replace(/\b(eu\s+)?quero\b|\bprocuro\b|\bbusca(r)?\b|\bpor favor\b|\bpfv?\b|\b(me\s+)?manda\b|\blink\b|\bvalor\b|\bpre[çc]o\b|\btem\b|\balgu[eé]m\b|\bbusco\b|\b(sabe|indica)\b|\bonde\s+(acho|encontro|compro)\b|\b(promo[çc][aã]o|oferta)\s+(de|do|da)\b/gi, " ")
           .replace(/^\s*((o|a|os|as|um|uma|do|da|dos|das|de|pra|para|olha|isso|esse|essa)\s+)+/i, " ")
           .replace(/\s+/g, " ").trim().slice(0, 80);
 }
@@ -276,7 +339,7 @@ async function consultar(env, termo) {
   throw new Error(erros.join(" | "));
 }
 
-async function buscarShopee(termo, env) {
+async function buscarShopee(termo, env, origem = "busca") {
   const vistos = new Map();
   let algumaRespondeu = false;
   for (const t of variacoesBusca(termo)) {
@@ -289,7 +352,7 @@ async function buscarShopee(termo, env) {
   if (!algumaRespondeu) throw new Error("Shopee indisponível");
   const melhores = escolherMelhores(termo, [...vistos.values()]);
   // marca os links com a origem "busca" (aparece no painel de afiliados da Shopee)
-  for (const o of melhores) o.link = await linkComOrigem(env, o, "busca");
+  for (const o of melhores) o.link = await linkComOrigem(env, o, origem);
   return melhores;
 }
 

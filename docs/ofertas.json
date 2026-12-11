@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 64,
+ "ultimo_numero": 65,
  "ofertas": [
   {
    "numero": 1,
@@ -1079,9 +1079,24 @@
    "ig_em": "2026-12-11T13:09-03:00",
    "ig_id": "18001670177834201",
    "ig_tipo": "carrossel"
+  },
+  {
+   "numero": 65,
+   "data": "2026-12-11T14:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Brinquedo De Bloco De Construção Educacional Infantil , Marinheiro De Desenho Animado , Montagem De mini Partículas , Pr",
+   "preco": 5.9,
+   "preco_antigo": 24.58,
+   "desconto": 76,
+   "nota": 4.9,
+   "vendas": 2347,
+   "imagem": "https://cf.shopee.com.br/file/cn-11134207-820l4-mpyp1rx9613496",
+   "link": "https://s.shopee.com.br/80EuWkrAS1",
+   "instagram": false,
+   "natal": true
   }
  ],
- "atualizado": "11/12/2026 13:09",
+ "atualizado": "11/12/2026 14:08",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

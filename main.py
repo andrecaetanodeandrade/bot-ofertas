@@ -143,6 +143,10 @@ def postar_ofertas(cfg: dict) -> None:
         return
 
     for o in escolhidas:
+        if o.get("loja") == "Shopee" and not TESTE:
+            # links marcados por origem: no painel da Shopee dá pra ver qual canal vende
+            o["link_tg"] = shopee.link_com_origem(o, "telegram")
+            o["link"] = shopee.link_com_origem(o, "instagram")  # vitrine/stories/direct
         tg = textos.telegram(o, cfg["nome_canal"])
         if TESTE:
             print("=" * 60, "\n[TELEGRAM]\n" + tg)
@@ -283,6 +287,8 @@ def postar_carrossel(cfg: dict) -> bool:
         print(f"[carrossel] só achei {len(itens)} produto(s) bons para '{tipo}': fica pra próxima rodada")
         return False
     try:
+        for o in itens:
+            o["link"] = shopee.link_com_origem(o, "instagram")
         numeros = [vitrine.registrar(o) for o in itens]
         rels = [f"docs/img/carrossel-{numeros[0]}-capa.jpg"]
         carrossel.capa(tipo, itens).save(RAIZ / rels[0], "JPEG", quality=90)
@@ -337,6 +343,8 @@ def postar_reel(cfg: dict) -> bool:
         print(f"[reel] só achei {len(itens)} produto(s) para '{tipo}': fica pra próxima rodada")
         return False
     try:
+        for o in itens:
+            o["link"] = shopee.link_com_origem(o, "instagram")
         numeros = [vitrine.registrar(o) for o in itens]
         # limpa vídeos antigos (o Instagram já guardou a cópia dele)
         pasta = RAIZ / "docs" / "reels"
@@ -389,8 +397,15 @@ def main() -> None:
             print(f"Já rodou às {ultima[11:16]}: pulando para não repetir o horário.")
             return
     if acao == "teste":
-        alerta.avisar("✅ Teste do bot Compra Inteligente: os alertas e o resumo diário vão chegar aqui.")
-        print("mensagem de teste enviada" if os.environ.get("TELEGRAM_ADMIN") else "TELEGRAM_ADMIN vazio")
+        m = alerta.coletar_metricas()
+        print("métricas:", m)
+        try:
+            o = shopee.buscar("garrafa termica")[0]
+            print("link_produto:", bool(o.get("link_produto")), "| com origem:", shopee.link_com_origem(o, "teste"))
+        except Exception as e:
+            print("teste de link falhou:", e)
+        alerta.avisar(f"✅ Teste do bot Compra Inteligente\nInstagram: {m.get('ig_seguidores')} seguidores\n"
+                      f"Telegram: {m.get('tg_membros')} membros")
         return
     if os.environ.get("ACAO") == "fixados":
         postar_fixados()

@@ -22,6 +22,7 @@ query Busca($keyword: String, $page: Int, $limit: Int) {
       shopName
       imageUrl
       offerLink
+      productLink
     }
   }
 }
@@ -62,7 +63,7 @@ def _chamar_uma_vez(payload: dict) -> dict:
 
 CAMPOS_COMPLETOS = """
       itemId productName priceMin priceDiscountRate commissionRate
-      ratingStar sales shopName imageUrl offerLink
+      ratingStar sales shopName imageUrl offerLink productLink
 """
 CAMPOS_MINIMOS = "itemId productName priceMin offerLink imageUrl"
 
@@ -112,6 +113,7 @@ def buscar(palavra: str, limite: int = 30) -> list[dict]:
             "vendas": int(n.get("sales") or 0),
             "imagem": n.get("imageUrl"),
             "link": n["offerLink"],  # já é o seu link de afiliado
+            "link_produto": n.get("productLink"),
         })
     return ofertas
 
@@ -126,3 +128,18 @@ def filtrar(ofertas: list[dict], cfg: dict) -> list[dict]:
     ]
     # melhores primeiro: desconto e comissão pesam mais
     return sorted(boas, key=lambda o: (o["desconto"] * 2 + o["comissao"] * 100), reverse=True)
+
+
+def link_com_origem(oferta: dict, origem: str) -> str:
+    """Gera o link de afiliado marcado com a origem (subId), para ver no painel da Shopee
+    qual canal vende mais. Se falhar, usa o link de afiliado normal."""
+    url = oferta.get("link_produto")
+    if not url or oferta.get("loja") != "Shopee":
+        return oferta["link"]
+    q = 'mutation { generateShortLink(input: {originUrl: %s, subIds: [%s]}) { shortLink } }' % (
+        json.dumps(url), json.dumps(origem))
+    try:
+        return _chamar({"query": q})["generateShortLink"]["shortLink"]
+    except Exception as e:
+        print(f"[shopee] não consegui marcar a origem '{origem}': {e}")
+        return oferta["link"]

@@ -257,7 +257,7 @@ export function variacoesBusca(termo) {
   return [...new Set(v)];
 }
 
-const CAMPOS = "itemId productName priceMin priceDiscountRate commissionRate ratingStar sales shopName imageUrl offerLink";
+const CAMPOS = "itemId productName priceMin priceDiscountRate commissionRate ratingStar sales shopName imageUrl offerLink productLink";
 const FORMATOS = [
   ["A-variaveis-vendas", `query Busca($keyword: String, $page: Int, $limit: Int) { productOfferV2(keyword: $keyword, sortType: 2, page: $page, limit: $limit) { nodes { ${CAMPOS} } } }`, true],
   ["B-variaveis", `query Busca($keyword: String, $page: Int, $limit: Int) { productOfferV2(keyword: $keyword, page: $page, limit: $limit) { nodes { ${CAMPOS} } } }`, true],
@@ -287,7 +287,18 @@ async function buscarShopee(termo, env) {
     if (escolherMelhores(termo, [...vistos.values()]).length >= 3) break;
   }
   if (!algumaRespondeu) throw new Error("Shopee indisponível");
-  return escolherMelhores(termo, [...vistos.values()]);
+  const melhores = escolherMelhores(termo, [...vistos.values()]);
+  // marca os links com a origem "busca" (aparece no painel de afiliados da Shopee)
+  for (const o of melhores) o.link = await linkComOrigem(env, o, "busca");
+  return melhores;
+}
+
+async function linkComOrigem(env, o, origem) {
+  if (!o.linkProduto) return o.link;
+  try {
+    const q = `mutation { generateShortLink(input: {originUrl: ${JSON.stringify(o.linkProduto)}, subIds: [${JSON.stringify(origem)}]}) { shortLink } }`;
+    return (await shopeeUmaVez(env, q)).generateShortLink.shortLink || o.link;
+  } catch (e) { console.log("subId", e.message); return o.link; }
 }
 
 function normalizar(t) {
@@ -309,7 +320,8 @@ export function escolherMelhores(termo, nodes) {
     const nota = Number(n.ratingStar || 0), vendas = Number(n.sales || 0);
     const desconto = Math.round(Number(n.priceDiscountRate || 0));
     const score = rel * 10 + bonusNum * 2 + desconto / 15 + Math.log10(vendas + 1) + (nota >= 4.7 ? 1 : 0);
-    return { titulo: n.productName, preco: Number(n.priceMin), desconto, nota, vendas, link: n.offerLink, rel, score };
+    return { titulo: n.productName, preco: Number(n.priceMin), desconto, nota, vendas, link: n.offerLink,
+             linkProduto: n.productLink, rel, score };
   }).filter(o => o.link && o.preco > 0);
   const ordenar = l => l.sort((a, b) => b.score - a.score).slice(0, 3);
   // do mais exigente ao mais flexível

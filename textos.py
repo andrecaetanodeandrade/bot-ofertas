@@ -40,7 +40,7 @@ def telegram(o: dict, nome_canal: str) -> str:
     t += [html.escape(l) for l in _linhas_preco(o)]
     if o.get("nota"):
         t.append(f"⭐ {_nota(o['nota'])}  ·  {o.get('vendas', 0)}+ vendidos")
-    t += ["", f"🛍️ {o['loja']}: {o['link']}"]
+    t += ["", f"🛍️ {o['loja']}: {o.get('link_tg') or o['link']}"]
     if o.get("natal"):
         import natal
         t.append(html.escape(natal.AVISO_ENTREGA))

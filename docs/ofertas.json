@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 65,
+ "ultimo_numero": 66,
  "ofertas": [
   {
    "numero": 1,
@@ -1097,9 +1097,24 @@
    "link": "https://s.shopee.com.br/80EuWkrAS1",
    "instagram": false,
    "natal": true
+  },
+  {
+   "numero": 66,
+   "data": "2026-12-11T15:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Kit 10 Petisqueira Barquinha Canoa Petiscos Churrasco Festa Frios Para Servir Amendoim Caldo Branca",
+   "preco": 19.96,
+   "preco_antigo": 117.41,
+   "desconto": 83,
+   "nota": 4.8,
+   "vendas": 20998,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mg45udk2lyio40",
+   "link": "https://s.shopee.com.br/2VtyqDLeZv",
+   "instagram": false,
+   "natal": true
   }
  ],
- "atualizado": "11/12/2026 14:08",
+ "atualizado": "11/12/2026 15:08",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

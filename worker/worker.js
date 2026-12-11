@@ -21,7 +21,8 @@ const VITRINE = "https://comprainteligentepromo.github.io/ofertas/";
 const QUERO = /\b(quero|link|manda|valor|pre[çc]o)\b/i;
 const FIM_NATAL = "2026-12-20";
 const emAndamento = new Set();
-const CRON_BOT = "7 * * * *";   // de hora em hora: acorda o bot de postagens no GitHub
+const CRON_BOT = "7 * * * *";
+const CRON_TELEGRAM = "* * * * *";   // a cada minuto: lê as mensagens novas do Telegram   // de hora em hora: acorda o bot de postagens no GitHub
 const REPO = "comprainteligentepromo/ofertas";
 
 export default {
@@ -69,6 +70,10 @@ export default {
   },
 
   async scheduled(evt, env, ctx) {
+    if (evt.cron === CRON_TELEGRAM) {
+      ctx.waitUntil(lerTelegram(env).catch(e => console.log("erro ao ler telegram", e.message)));
+      return;
+    }
     if (evt.cron === CRON_BOT) {
       ctx.waitUntil(acordarBot(env).catch(e => console.log("erro ao acordar o bot", e.message)));
       return;
@@ -127,6 +132,23 @@ async function tratarTelegram(upd, env) {
     : textoBusca(termo, achados).replace("🔎 Busquei", "🔎 Busquei pra você");
   await tg(env, "sendMessage", { chat_id: m.chat.id, reply_to_message_id: m.message_id, text: resposta,
                                   link_preview_options: { is_disabled: true } });
+}
+
+/** Busca as mensagens novas no Telegram (usado quando o webhook não pode ser registrado). */
+async function lerTelegram(env) {
+  if (!env.TELEGRAM_TOKEN) return;
+  const offset = Number((await env.RESP.get("tg_offset")) || 0);
+  const u = new URL(`https://api.telegram.org/bot${env.TELEGRAM_TOKEN.trim()}/getUpdates`);
+  u.searchParams.set("timeout", "0");
+  u.searchParams.set("allowed_updates", JSON.stringify(["message"]));
+  if (offset) u.searchParams.set("offset", String(offset));
+  const r = await fetch(u);
+  if (r.status === 409) return;            // webhook ativo: as mensagens chegam por ele
+  const j = await r.json();
+  const lista = j.result || [];
+  if (!lista.length) return;
+  await env.RESP.put("tg_offset", String(lista[lista.length - 1].update_id + 1));
+  for (const upd of lista.slice(0, 5)) await tratarTelegram(upd, env);
 }
 
 // ---------------------------------------------------------------- relógio do bot

@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 54,
+ "ultimo_numero": 56,
  "ofertas": [
   {
    "numero": 1,
@@ -911,9 +911,39 @@
    "ig_em": "2026-12-11T10:08-03:00",
    "ig_id": "17895030207534700",
    "ig_tipo": "story"
+  },
+  {
+   "numero": 55,
+   "data": "2026-12-11T11:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Colar Relicário Masculino Mini Bíblia com 2 Fotos + Caixa Presente Banhado a Prata Namorado Amigo Secreto Presente Natal",
+   "preco": 45.8,
+   "preco_antigo": 138.79,
+   "desconto": 67,
+   "nota": 4.9,
+   "vendas": 231,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lz-mqfg1hz7tbsza7",
+   "link": "https://s.shopee.com.br/30qEAqRAqw",
+   "instagram": false,
+   "natal": true
+  },
+  {
+   "numero": 56,
+   "data": "2026-12-11T11:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Camiseta Infantil Unissex Papai Noel Carro Presentes Amigo Secreto Fim De Ano Moda Juvenil Feliz Natal Gola Redonda",
+   "preco": 25.9,
+   "preco_antigo": 60.23,
+   "desconto": 57,
+   "nota": 4.8,
+   "vendas": 181,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mhrx3vnmdpfnb7",
+   "link": "https://s.shopee.com.br/LpSzwbKGg",
+   "instagram": false,
+   "natal": true
   }
  ],
- "atualizado": "11/12/2026 10:08",
+ "atualizado": "11/12/2026 11:08",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

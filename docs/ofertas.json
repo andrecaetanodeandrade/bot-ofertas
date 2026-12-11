@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 71,
+ "ultimo_numero": 77,
  "ofertas": [
   {
    "numero": 1,
@@ -1199,9 +1199,99 @@
    "link": "https://s.shopee.com.br/5LEAsiWh6T",
    "instagram": false,
    "natal": true
+  },
+  {
+   "numero": 72,
+   "data": "2026-12-11T19:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Brinquedo de apertar super macio e de recuperação lenta com aroma de manteiga, um presente de Natal que alivia o estress",
+   "preco": 10.0,
+   "preco_antigo": 66.67,
+   "desconto": 85,
+   "nota": 4.8,
+   "vendas": 1692,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-8259y-ms3yyf7txj4898",
+   "link": "https://s.shopee.com.br/qllaVrHOs",
+   "instagram": false,
+   "natal": true
+  },
+  {
+   "numero": 73,
+   "data": "2026-12-11T19:09-03:00",
+   "loja": "Shopee",
+   "titulo": "Conjunto de mini pe?as e personagens para montar, brinquedo educativo infantil.",
+   "preco": 7.95,
+   "preco_antigo": 25.65,
+   "desconto": 69,
+   "nota": 4.8,
+   "vendas": 4807,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rfie-m3vxlfg4tkbf4c",
+   "link": "https://s.shopee.com.br/50bKYEec8Z",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 74,
+   "data": "2026-12-11T19:09-03:00",
+   "loja": "Shopee",
+   "titulo": "Bebê Reborn Boneca Realista Girafinha Luxo Em Silicone Pode Dar Banho Envio Imediato",
+   "preco": 75.9,
+   "preco_antigo": 230.0,
+   "desconto": 67,
+   "nota": 4.8,
+   "vendas": 2591,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mg3sr42k07wke3",
+   "link": "https://s.shopee.com.br/2BH9B1pOtE",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 75,
+   "data": "2026-12-11T19:09-03:00",
+   "loja": "Shopee",
+   "titulo": "Strobo Pisca Pisca Cordão Natal 500 Leds 50m Prova D'Água Bivolt  100 Flash  Decoração Enfeite Natal LuvinCo",
+   "preco": 129.99,
+   "preco_antigo": 684.16,
+   "desconto": 81,
+   "nota": 4.9,
+   "vendas": 1236,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lg-mu2deg1ohybl3b",
+   "link": "https://s.shopee.com.br/2VtzZdsbDs",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 76,
+   "data": "2026-12-11T19:09-03:00",
+   "loja": "Shopee",
+   "titulo": "Caderno Adesivos 3d com 20 Cenários para Montar e Decorar.",
+   "preco": 18.89,
+   "preco_antigo": 89.95,
+   "desconto": 79,
+   "nota": 4.9,
+   "vendas": 112,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-8257v-mv8zzp3k7bwi28",
+   "link": "https://s.shopee.com.br/30qGAYqDNh",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 77,
+   "data": "2026-12-11T19:09-03:00",
+   "loja": "Shopee",
+   "titulo": "Trem De Natal Mini Brinquedos Decorativos Infantis Confortáveis Presente",
+   "preco": 12.74,
+   "preco_antigo": 45.5,
+   "desconto": 72,
+   "nota": 4.7,
+   "vendas": 2901,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-825av-msneyuoqqjnoe0",
+   "link": "https://s.shopee.com.br/gSLOGzRQ3",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "11/12/2026 18:09",
+ "atualizado": "11/12/2026 19:09",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 56,
+ "ultimo_numero": 57,
  "ofertas": [
   {
    "numero": 1,
@@ -944,9 +944,24 @@
    "link": "https://s.shopee.com.br/LpSzwbKGg",
    "instagram": false,
    "natal": true
+  },
+  {
+   "numero": 57,
+   "data": "2026-12-11T11:52-03:00",
+   "loja": "Shopee",
+   "titulo": "Relógio Digital LED Feminino Pulseira Silicone Kit Colar Brincos Caixa Presente",
+   "preco": 37.97,
+   "preco_antigo": 172.59,
+   "desconto": 78,
+   "nota": 4.8,
+   "vendas": 426,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lq-mqawz19ovdvm23",
+   "link": "https://s.shopee.com.br/4qHtru17B7",
+   "instagram": false,
+   "natal": true
   }
  ],
- "atualizado": "11/12/2026 11:08",
+ "atualizado": "11/12/2026 11:52",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",
@@ -996,7 +1011,7 @@
    "ig_id": "18132472501859618"
   }
  },
- "ultima_rodada": "2026-12-11T11:08-03:00",
+ "ultima_rodada": "2026-12-11T11:52-03:00",
  "resumos": {
   "2026-12-09": true,
   "2026-12-10": true

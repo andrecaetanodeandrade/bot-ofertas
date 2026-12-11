@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 69,
+ "ultimo_numero": 71,
  "ofertas": [
   {
    "numero": 1,
@@ -1166,9 +1166,39 @@
    "link": "https://s.shopee.com.br/1BObqsLBf9",
    "instagram": false,
    "natal": true
+  },
+  {
+   "numero": 70,
+   "data": "2026-12-11T18:09-03:00",
+   "loja": "Shopee",
+   "titulo": "Garrafa térmica 550ML/650ML de aço inoxidável de alta qualidade  com alça canudo",
+   "preco": 33.99,
+   "preco_antigo": 99.97,
+   "desconto": 66,
+   "nota": 4.9,
+   "vendas": 2842,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfaf9z0uatxi29",
+   "link": "https://s.shopee.com.br/W8v7pkpcf",
+   "instagram": false,
+   "natal": true
+  },
+  {
+   "numero": 71,
+   "data": "2026-12-11T18:09-03:00",
+   "loja": "Shopee",
+   "titulo": "WATERSY Copo Térmico Café Garrafa Térmica de Água Garrafinha Academia 591ml Aço Inoxidável À Prova Vazamento Com Canudo",
+   "preco": 26.99,
+   "preco_antigo": 64.26,
+   "desconto": 58,
+   "nota": 4.9,
+   "vendas": 1790,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820le-muaehoeby8she1",
+   "link": "https://s.shopee.com.br/5LEAsiWh6T",
+   "instagram": false,
+   "natal": true
   }
  ],
- "atualizado": "11/12/2026 17:08",
+ "atualizado": "11/12/2026 18:09",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

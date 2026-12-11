@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 67,
+ "ultimo_numero": 69,
  "ofertas": [
   {
    "numero": 1,
@@ -1133,9 +1133,39 @@
    "link": "https://s.shopee.com.br/3VmVAUQNZy",
    "instagram": false,
    "natal": false
+  },
+  {
+   "numero": 68,
+   "data": "2026-12-11T17:08-03:00",
+   "loja": "Shopee",
+   "titulo": "1/5 Unidades De Lâmpada Luminosa De Projeção De Dedo LED De Natal De Desenho Animado-Mini Anel Para Crianças Luzes Brilh",
+   "preco": 5.49,
+   "preco_antigo": 30.5,
+   "desconto": 82,
+   "nota": 4.6,
+   "vendas": 435,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdvr-m16o6y3b0rf22a",
+   "link": "https://s.shopee.com.br/4fyU1J7rWM",
+   "instagram": false,
+   "natal": true
+  },
+  {
+   "numero": 69,
+   "data": "2026-12-11T17:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Projetor HY300 Mini Projetor Portátil LED WiFi Bluetooth Cinema em Casa Controle Remoto",
+   "preco": 185.99,
+   "preco_antigo": 808.65,
+   "desconto": 77,
+   "nota": 4.8,
+   "vendas": 3125,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-8262y-ml8364ncclj703",
+   "link": "https://s.shopee.com.br/1BObqsLBf9",
+   "instagram": false,
+   "natal": true
   }
  ],
- "atualizado": "11/12/2026 16:08",
+ "atualizado": "11/12/2026 17:08",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

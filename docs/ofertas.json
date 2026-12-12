@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 77,
+ "ultimo_numero": 78,
  "ofertas": [
   {
    "numero": 1,
@@ -1304,9 +1304,24 @@
    "ig_em": "2026-12-11T19:10-03:00",
    "ig_id": "17907635928609135",
    "ig_tipo": "reel"
+  },
+  {
+   "numero": 78,
+   "data": "2026-12-12T08:08-03:00",
+   "loja": "Shopee",
+   "titulo": "ROMANTIC CROWN Mochlia De Viagem Feminina Multifuncional Impermeável Reforçada Expansível para Trilha Esportiva",
+   "preco": 104.48,
+   "preco_antigo": 696.53,
+   "desconto": 85,
+   "nota": 5.0,
+   "vendas": 3227,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820mg-msxmjc85ee4n07",
+   "link": "https://s.shopee.com.br/AAJRZCwYfT",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "11/12/2026 22:07",
+ "atualizado": "12/12/2026 08:08",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 81,
+ "ultimo_numero": 87,
  "ofertas": [
   {
    "numero": 1,
@@ -1373,9 +1373,99 @@
    "link": "https://s.shopee.com.br/6AnJ0ENYAW",
    "instagram": false,
    "natal": true
+  },
+  {
+   "numero": 82,
+   "data": "2026-12-12T12:04-03:00",
+   "loja": "Shopee",
+   "titulo": "Mini Blocos de Montar Bonecos Colecionáveis Brinquedo Criativo Decorativo",
+   "preco": 3.9,
+   "preco_antigo": 13.93,
+   "desconto": 72,
+   "nota": 4.9,
+   "vendas": 730,
+   "imagem": "https://cf.shopee.com.br/file/cn-11134207-7ras8-m8vjezuy6mfx99",
+   "link": "https://s.shopee.com.br/AUwIE5xDu6",
+   "instagram": false,
+   "natal": true
+  },
+  {
+   "numero": 83,
+   "data": "2026-12-12T12:06-03:00",
+   "loja": "Shopee",
+   "titulo": "Patinete infantil 3 rodas com led ajustável scooter dobrável menino menina",
+   "preco": 44.9,
+   "preco_antigo": 160.36,
+   "desconto": 72,
+   "nota": 4.8,
+   "vendas": 3093,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820mc-mpnszoiek9og7e",
+   "link": "https://s.shopee.com.br/2Vu0hTcrGL",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 84,
+   "data": "2026-12-12T12:06-03:00",
+   "loja": "Shopee",
+   "titulo": "2026 Nova Série 8 Relógio T800 Ultra Smart Watch Esportivo Sem Fio À Prova D'água T800 Ultra2 MAX",
+   "preco": 43.99,
+   "preco_antigo": 157.11,
+   "desconto": 72,
+   "nota": 4.7,
+   "vendas": 1993,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdym-lxrzfhio6fhl9d",
+   "link": "https://s.shopee.com.br/4B2DYxk3Nc",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 85,
+   "data": "2026-12-12T12:06-03:00",
+   "loja": "Shopee",
+   "titulo": "Pijama de Colorir Bebê Menina Unicórnio com Canetinhas Pijama Curto Algodão Roupa de Dormir Presente Criativo Verão L06",
+   "preco": 29.9,
+   "preco_antigo": 49.83,
+   "desconto": 40,
+   "nota": 4.9,
+   "vendas": 193,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820le-mtfhtmz3tm2q8f",
+   "link": "https://s.shopee.com.br/1BOd71i0HW",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 86,
+   "data": "2026-12-12T12:06-03:00",
+   "loja": "Shopee",
+   "titulo": "Roupas para Boneca de 30cm, Kit de Vestuário, Jaqueta de Pelúcia, Acessórios de Vestido Fashion, Brinquedo Infantil",
+   "preco": 4.99,
+   "preco_antigo": 22.68,
+   "desconto": 78,
+   "nota": 4.9,
+   "vendas": 1164,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-81zuz-mmn1kc60d98maa",
+   "link": "https://s.shopee.com.br/1W1TVdgjdW",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 87,
+   "data": "2026-12-12T12:06-03:00",
+   "loja": "Shopee",
+   "titulo": "Conjunto Grande De Enfeites De Natal / Papai Noel / Boneco De Neve / Alce Para Decoração De Casa / Janela",
+   "preco": 35.99,
+   "preco_antigo": 359.9,
+   "desconto": 90,
+   "nota": 4.9,
+   "vendas": 3204,
+   "imagem": "https://cf.shopee.com.br/file/1c762bd45c01d0faf9eda47031551fb6",
+   "link": "https://s.shopee.com.br/9KkKq2CV8T",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "12/12/2026 11:08",
+ "atualizado": "12/12/2026 12:06",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

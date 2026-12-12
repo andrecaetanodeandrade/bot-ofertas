@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 87,
+ "ultimo_numero": 88,
  "ofertas": [
   {
    "numero": 1,
@@ -1478,9 +1478,24 @@
    "ig_em": "2026-12-12T12:07-03:00",
    "ig_id": "18139038493668854",
    "ig_tipo": "carrossel"
+  },
+  {
+   "numero": 88,
+   "data": "2026-12-12T13:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Celular Infantil Telefone de Brinquedo Educativo Recarregável Interativo Musical para Bebês | Presente de Natal",
+   "preco": 41.0,
+   "preco_antigo": 100.0,
+   "desconto": 59,
+   "nota": 4.9,
+   "vendas": 3446,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lh-mw8agimmntoh1d",
+   "link": "https://s.shopee.com.br/5VXcLEqqd3",
+   "instagram": false,
+   "natal": true
   }
  ],
- "atualizado": "12/12/2026 12:07",
+ "atualizado": "12/12/2026 13:08",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

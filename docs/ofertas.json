@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 90,
+ "ultimo_numero": 91,
  "ofertas": [
   {
    "numero": 1,
@@ -1529,9 +1529,24 @@
    "link": "https://s.shopee.com.br/30qHQlPMWL",
    "instagram": false,
    "natal": false
+  },
+  {
+   "numero": 91,
+   "data": "2026-12-12T15:02-03:00",
+   "loja": "Shopee",
+   "titulo": "Pijama Natalino Bebê Menina Manga Curta Estampa Fofa Natal Roupa Infantil Verão Presente de Natal Conforto L21",
+   "preco": 19.99,
+   "preco_antigo": 49.97,
+   "desconto": 60,
+   "nota": 4.9,
+   "vendas": 373,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820ll-mu3tk3imeozn1b",
+   "link": "https://s.shopee.com.br/7fc736WL0C",
+   "instagram": false,
+   "natal": true
   }
  ],
- "atualizado": "12/12/2026 14:08",
+ "atualizado": "12/12/2026 15:02",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",
@@ -1614,7 +1629,7 @@
    "ig_id": "17907635928609135"
   }
  },
- "ultima_rodada": "2026-12-12T14:08-03:00",
+ "ultima_rodada": "2026-12-12T15:02-03:00",
  "resumos": {
   "2026-12-09": true,
   "2026-12-10": true,

@@ -1509,8 +1509,11 @@
    "vendas": 11756,
    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lr68nerol2joe0",
    "link": "https://s.shopee.com.br/2qWrESLWph",
-   "instagram": false,
-   "natal": false
+   "instagram": true,
+   "natal": false,
+   "ig_em": "2026-12-12T14:08-03:00",
+   "ig_id": "18125273974953322",
+   "ig_tipo": "story"
   },
   {
    "numero": 90,
@@ -1611,7 +1614,7 @@
    "ig_id": "17907635928609135"
   }
  },
- "ultima_rodada": "2026-12-12T13:08-03:00",
+ "ultima_rodada": "2026-12-12T14:08-03:00",
  "resumos": {
   "2026-12-09": true,
   "2026-12-10": true,

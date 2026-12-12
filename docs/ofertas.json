@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 80,
+ "ultimo_numero": 81,
  "ofertas": [
   {
    "numero": 1,
@@ -1355,9 +1355,24 @@
    "ig_em": "2026-12-12T10:08-03:00",
    "ig_id": "18121370828328198",
    "ig_tipo": "story"
+  },
+  {
+   "numero": 81,
+   "data": "2026-12-12T11:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Sacola PVC transparente com alça Presentes 40/50 PCS Bolsa De Lembrança De Aniversário infantil natal Dia dos Namorados",
+   "preco": 54.99,
+   "preco_antigo": 127.88,
+   "desconto": 57,
+   "nota": 5.0,
+   "vendas": 1664,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820mc-mrch72exg0li89",
+   "link": "https://s.shopee.com.br/6AnJ0ENYAW",
+   "instagram": false,
+   "natal": true
   }
  ],
- "atualizado": "12/12/2026 10:08",
+ "atualizado": "12/12/2026 11:08",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

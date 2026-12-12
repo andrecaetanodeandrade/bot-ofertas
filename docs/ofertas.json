@@ -1,5 +1,5 @@
 {
- "ultimo_numero": 88,
+ "ultimo_numero": 90,
  "ofertas": [
   {
    "numero": 1,
@@ -1496,9 +1496,39 @@
    "link": "https://s.shopee.com.br/5VXcLEqqd3",
    "instagram": false,
    "natal": true
+  },
+  {
+   "numero": 89,
+   "data": "2026-12-12T14:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Lixador de Pé Elétrico - Esfoliador Tira Calos Pedicure Portátil",
+   "preco": 15.99,
+   "preco_antigo": 79.95,
+   "desconto": 80,
+   "nota": 4.8,
+   "vendas": 11756,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lr68nerol2joe0",
+   "link": "https://s.shopee.com.br/2qWrESLWph",
+   "instagram": false,
+   "natal": false
+  },
+  {
+   "numero": 90,
+   "data": "2026-12-12T14:08-03:00",
+   "loja": "Shopee",
+   "titulo": "Caixa de som Bluetooth portátil com iluminação RGB potência de compatível com TWS entrada para  essencial para festas",
+   "preco": 47.3,
+   "preco_antigo": 215.0,
+   "desconto": 78,
+   "nota": 4.8,
+   "vendas": 1944,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-8262p-mlyzkp7kya6a80",
+   "link": "https://s.shopee.com.br/30qHQlPMWL",
+   "instagram": false,
+   "natal": false
   }
  ],
- "atualizado": "12/12/2026 13:08",
+ "atualizado": "12/12/2026 14:08",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",

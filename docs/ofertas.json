@@ -1306,7 +1306,7 @@
    "ig_tipo": "reel"
   }
  ],
- "atualizado": "11/12/2026 21:05",
+ "atualizado": "11/12/2026 22:07",
  "carrosseis": {
   "2026-12-08": {
    "tipo": "ate50",
@@ -1378,9 +1378,17 @@
    "ig_id": "17907635928609135"
   }
  },
- "ultima_rodada": "2026-12-11T21:05-03:00",
+ "ultima_rodada": "2026-12-11T22:07-03:00",
  "resumos": {
   "2026-12-09": true,
-  "2026-12-10": true
+  "2026-12-10": true,
+  "2026-12-11": true
+ },
+ "metricas": {
+  "2026-12-11": {
+   "ig_seguidores": 30,
+   "ig_posts": 9,
+   "tg_membros": 2
+  }
  }
 }
